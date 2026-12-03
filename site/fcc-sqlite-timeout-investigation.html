@@ -1,4 +1,90 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="How Freelance Command Center investigated a four-second native SQLite echo timeout in its Android Capacitor path, and why readiness handling mattered."><meta name="robots" content="index,follow"><link rel="canonical" href="https://sayedshikh.github.io/SGE-Software-Growth-Engine/fcc-sqlite-timeout-investigation.html"><link rel="stylesheet" href="styles.css"><title>Investigating a Capacitor SQLite Timeout | Freelance Command Center</title></head><body><header class="nav"><a class="brand" href="index.html">Software Portfolio<span>Engineering & product work</span></a><nav><a href="portfolio.html">Portfolio</a><a href="engineering-stories.html">Stories</a><a href="development-updates.html">Updates</a><a href="site-search.html">Search</a></nav></header><main class="content"><span class="eyebrow">Engineering problem · Mobile persistence</span><h1>Investigating a native SQLite timeout in a Capacitor application</h1><p class="lead">A reported four-second native SQLite echo timeout prompted an investigation into database startup and readiness handling in the Freelance Command Center Android integration.</p>
-<h2>The symptom—not the conclusion</h2><p>The recorded problem was a native SQLite echo timeout after four seconds. A timeout is evidence that an operation did not complete within the expected window; by itself, it does not identify whether the cause is plugin startup, connection state, lifecycle timing, or another layer.</p>
-<h2>Why readiness and connection lifecycle mattered</h2><p>In a hybrid mobile app, the web application and native database plugin have separate startup paths. A caller that assumes the native connection is ready may race against initialization. The recorded investigation focused on the mobile database integration and its connection lifecycle, rather than treating the timeout message as a complete diagnosis.</p><h2>Recorded implementation direction</h2><p>Project notes record a connection-promise readiness approach in <code>public/mobile-db.js</code>, intended to coordinate callers around initialization rather than letting them independently assume the connection was ready. Related recorded changes also touched <code>public/theme.css</code>. This article does not infer that the CSS change caused or resolved the database timeout.</p><h2>What a readiness promise is meant to guard</h2><ul><li>Callers wait for the initialization path to settle instead of proceeding prematurely.</li><li>Concurrent callers can share a readiness result rather than triggering competing setup paths.</li><li>Error handling should preserve a failure state instead of disguising it as successful readiness.</li><li>Reconnect and connection reuse behavior must be evaluated separately from initial startup.</li></ul><h2>Verification boundary</h2><p>This is a historical engineering summary based on recorded project context. No fresh Android-device test was performed for this article, and the exact cause of the original timeout is not asserted. The promise approach is an implementation direction recorded in the project—not a claim of universal prevention of SQLite timeouts.</p><h2>Questions this case raises</h2><ul><li>How should a hybrid app coordinate native plugin readiness?</li><li>What is the difference between database initialization and connection reuse?</li><li>How should timeout diagnostics distinguish plugin startup, connection state, and application-level callers?</li></ul><p><a href="freelance-command-center.html">Freelance Command Center</a> · <a href="fcc-android-white-screen-debugging.html">Android WebView debugging story</a> · <a href="engineering-problem-series.html">Engineering Problem Series</a></p></main><footer><span>Evidence-led engineering record</span><a href="index.html">Home</a></footer></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A practical, evidence-led case study of a four-second Capacitor SQLite timeout in an Android app: what the symptom proved, why async readiness matters, and what still needed verification.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://sayedshikh.github.io/SGE-Software-Growth-Engine/fcc-sqlite-timeout-investigation.html">
+<link rel="stylesheet" href="styles.css">
+<meta property="og:type" content="article"><meta property="og:title" content="Investigating a Capacitor SQLite Timeout in an Android App"><meta property="og:description" content="A real project investigation into native SQLite readiness, async initialization and verification boundaries.">
+<meta property="og:url" content="https://sayedshikh.github.io/SGE-Software-Growth-Engine/fcc-sqlite-timeout-investigation.html">
+<script type="application/ld+json">{
+ "@context":"https://schema.org","@type":"TechArticle",
+ "headline":"Investigating a Capacitor SQLite Timeout in an Android App",
+ "description":"An evidence-led case study of a reported native SQLite echo timeout and the recorded connection-readiness approach in a hybrid Android application.",
+ "datePublished":"2026-12-03","dateModified":"2026-12-03",
+ "mainEntityOfPage":{"@type":"WebPage","@id":"https://sayedshikh.github.io/SGE-Software-Growth-Engine/fcc-sqlite-timeout-investigation.html"},
+ "about":["Capacitor","SQLite","Android","Asynchronous initialization","Hybrid mobile applications"]
+}</script>
+<title>Capacitor SQLite Timeout on Android: Investigation & Readiness | FCC</title>
+</head>
+<body>
+<header class="nav"><a class="brand" href="index.html">Software Portfolio<span>Engineering & product work</span></a><nav><a href="portfolio.html">Portfolio</a><a href="engineering-stories.html">Stories</a><a href="engineering-problem-series.html">Problem series</a><a href="site-search.html">Search</a></nav></header>
+<main class="content">
+<span class="eyebrow">Engineering case study · Android · SQLite</span>
+<h1>Investigating a Capacitor SQLite timeout in an Android app</h1>
+<p class="lead">A reported four-second native SQLite echo timeout in the Freelance Command Center Android integration raised a practical question: had the database operation failed, or had application code asked the native layer to respond before its initialization path was ready?</p>
+<p class="quiet">Published 3 December 2026 · Evidence-led project retrospective · This article does not claim a fresh device reproduction or a production fix.</p>
+
+<h2>1. Start with what the symptom actually says</h2>
+<p>The recorded symptom was: <strong>“SQLite native echo timed out after 4 seconds.”</strong> That tells us an expected response did not arrive within the configured waiting period. It does not, on its own, prove that the database file is corrupt, that SQL execution is slow, or that the plugin is defective.</p>
+<p>This distinction matters in hybrid applications. The JavaScript application, Capacitor bridge, native plugin and database connection participate in a workflow that crosses asynchronous boundaries. A timeout is an observation at one boundary, not a complete root-cause analysis of every layer behind it.</p>
+
+<h2>2. Why startup readiness is a useful investigation path</h2>
+<p>A common class of asynchronous race occurs when a caller begins using a resource while another part of the application is still preparing it. With a native database integration, the web layer may be visible and interactive before the database connection has completed its own setup.</p>
+<p>The useful question is therefore not simply “How long should the timeout be?” It is also “What exact event makes this resource ready, and do all callers wait for that same event?” Increasing a timeout without understanding readiness can hide a race rather than resolve it.</p>
+
+<h2>3. The recorded project response</h2>
+<p>Project notes record work in <code>public/mobile-db.js</code> around a shared <code>connectionPromise</code>. The intent was to coordinate callers around the connection initialization path instead of allowing each caller to assume readiness independently. The notes also record a change to <code>public/theme.css</code>; there is no evidence here that the CSS change caused or fixed the SQLite timeout, so the two changes should not be conflated.</p>
+<p>The following is an <strong>illustrative design pattern</strong>, not a copy of the project's implementation:</p>
+<pre><code>let connectionReady;
+
+function getReadyConnection() {
+  if (!connectionReady) {
+    connectionReady = initializeNativeDatabase();
+  }
+  return connectionReady;
+}
+
+async function loadRecords() {
+  const database = await getReadyConnection();
+  return database.query("SELECT ...");
+}</code></pre>
+<p>The important idea is the shared readiness boundary: callers await the same initialization result. Real implementations still need explicit failure handling, retry policy, connection lifecycle rules and platform-specific tests.</p>
+
+<h2>4. What a robust investigation should check</h2>
+<ul>
+<li><strong>Initialization:</strong> identify the exact native plugin initialization and connection-open completion events.</li>
+<li><strong>Call ordering:</strong> confirm that every database consumer waits for readiness, including startup screens and background tasks.</li>
+<li><strong>Concurrency:</strong> check whether simultaneous callers can trigger duplicate initialization or race to replace a connection.</li>
+<li><strong>Failure state:</strong> ensure a rejected initialization promise is not mistaken for a ready connection.</li>
+<li><strong>Lifecycle:</strong> inspect app resume, WebView reload, connection reuse and close/reopen behavior separately from first launch.</li>
+<li><strong>Diagnostics:</strong> record which stage timed out, elapsed time and platform context without logging private database contents.</li>
+</ul>
+<p>These are investigation checks, not claims that every one was performed or passed in this historical case.</p>
+
+<h2>5. Verification: what can and cannot be claimed</h2>
+<p>The available project record identifies the timeout symptom and the connection-promise implementation direction. It does not provide a fresh, dated Android-device test result for this article, a complete root-cause report, or a verified before/after reproduction. We therefore do not claim that the timeout was conclusively fixed, that all startup races were eliminated, or that the Android build is commercially ready.</p>
+<p>A complete follow-up verification should cover cold start, repeated launch, concurrent database requests, app background/resume, failed initialization, recovery/retry and a clean install. Each result should record device/Android version, app build, plugin version, steps and observed output.</p>
+
+<h2>6. Practical lessons</h2>
+<ol>
+<li>Describe a timeout as an observed symptom until evidence isolates the failing layer.</li>
+<li>Define resource readiness explicitly; UI availability does not imply native database readiness.</li>
+<li>Use one coordinated initialization path where concurrent callers share the same resource.</li>
+<li>Keep failure, retry and reconnection semantics explicit.</li>
+<li>Publish verification scope and missing evidence alongside the proposed fix.</li>
+</ol>
+
+<h2>Frequently asked questions</h2>
+<h3>Does a Capacitor SQLite timeout mean the database is corrupted?</h3><p>No. A timeout only shows that the expected response did not arrive within the waiting period. More evidence is needed to distinguish initialization, bridge, connection, query and lifecycle issues.</p>
+<h3>Should I simply increase the timeout?</h3><p>Not as the first response. First identify which operation is waiting and whether callers are waiting for the correct readiness event. A longer timeout may be appropriate after measurement, but it is not a substitute for diagnosing ordering and lifecycle behavior.</p>
+<h3>Why use a shared connection promise?</h3><p>It can provide one asynchronous readiness result for multiple callers and help avoid independent setup attempts. It does not automatically solve every reconnection, cancellation or failure-recovery problem.</p>
+<h3>Was the original issue conclusively fixed?</h3><p>The historical notes record a connection-promise approach, but the evidence available for this retrospective does not establish a fresh device reproduction and verified before/after result. The fix status is therefore not claimed here.</p>
+
+<h2>Related engineering reading</h2>
+<ul><li><a href="fcc-android-white-screen-debugging.html">Investigating an Android WebView blank-screen issue</a></li><li><a href="engineering-problem-series.html">From real problems to working software: the engineering series</a></li><li><a href="freelance-command-center.html">Freelance Command Center project profile</a></li><li><a href="engineering-stories.html">Browse all engineering stories</a></li></ul>
+<p class="quiet">Editorial evidence note: this is a historical project retrospective based on recorded project context. It is educational, not a claim of independently reproduced diagnosis or current release acceptance.</p>
+</main>
+<footer><span>Evidence-led engineering record</span><a href="index.html">Home</a></footer>
+</body></html>
