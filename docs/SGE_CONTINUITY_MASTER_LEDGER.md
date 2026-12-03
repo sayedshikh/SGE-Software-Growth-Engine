@@ -258,3 +258,16 @@ SGE Growth Radar active hourly at minute 26; avoid duplicating it. Continuity Re
 - Added interpretation rules for views/no checkout, checkout/no order, order/no download, low views, incompatible conversion denominators and small samples. The protocol explicitly blocks premature price cuts, paid ads or wholesale page rewrites until product-level data, buyer-facing listing review and artifact verification are available.
 - This is a process/control improvement only. No analytics values were invented or filled into the pending product rows.
 - Matrix protocol update commit: `059ebfd600c8660acfe916b2a7bf00bd75ade5c0`.
+
+
+## SC146 — Engineering stories, editorial continuity & SEO growth system (2026-12-03)
+- Added `docs/engineering-stories-editorial-seo-system.md` to establish a sustainable, evidence-led technical publishing program for the public portfolio website.
+- Defined six editorial pillars: engineering case studies, practical tutorials, architecture trade-offs, testing/reliability, developer tooling/mobile workflows, and transparent product-building field notes.
+- Established strict evidence labels (Verified, Owner-reported, Interpretation, Planned, Not verified), source traceability, privacy/IP/security review and publication gates. This prevents candidate work, isolated tests or planned capabilities from being marketed as completed production outcomes.
+- Proposed a quality-first initial cadence: one substantial reviewed article weekly, optional useful field notes between major articles, and a monthly roundup. Calendar pressure must never override evidence or quality.
+- Added a nine-topic candidate backlog grounded in documented project areas: migration safety, local-first architecture, SQLite/mobile integration, regression testing, backup/restore, modular monolith trade-offs, subtitle integrity, Android/Termux debugging and structured product discovery. Each remains pending source inspection and editorial review; none is represented as published.
+- Specified SEO foundations: intent mapping, unique metadata, crawlable content, internal linking, image optimization, canonical/sitemap consistency, appropriate structured data, mobile/accessibility/performance checks and Search Console measurement when data access exists.
+- Added AI-search/GEO guidance focused on precise answers, original evidence, entity consistency and explicit limitations; no ranking or citation guarantees.
+- This batch is documentation-only. No article pages, navigation, sitemap, structured data, analytics connections, Search Console submissions, publishing, merge or deployment were performed.
+- New editorial system commit: `b9f9b654a61f40518c2eaa33bd8f021f106dc90c`.
+- Next implementation batch: inspect the current site article/blog architecture, templates, navigation and sitemap on the review branch; then implement a restrained Engineering Stories index and first evidence-approved article, with SEO metadata and static validation. Keep PR #1 draft and do not merge/deploy.
