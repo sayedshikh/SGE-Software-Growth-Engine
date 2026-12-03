@@ -83,3 +83,32 @@ A product may be called **commercially ready** only after the relevant evidence 
 5. Run each product's own acceptance checklist before changing any lifecycle status.
 
 **No product lifecycle status was upgraded by this matrix. No purchase, seller-account modification, external communication, paid action, merge or deployment was performed.**
+
+
+## Additional owner-supplied Gumroad Analytics snapshot (2026-12-03)
+
+The owner supplied text copied from Gumroad Analytics. The selected product filter shows “Choose products…” (no individual product selection is identifiable from the supplied text). The date range is rendered in the source as `3/1/2026 – 3/12/2026`; the chart axis also shows `Nov 3, 2026` and `Today`. Because the date formatting / locale representation is ambiguous in the copied text, preserve the displayed range verbatim and do not normalize it to a different date range without a screenshot.
+
+| Metric | Dashboard value |
+|---|---:|
+| Views | 19 |
+| Sales | 0 |
+| Conversion | 0% |
+| Gross total / revenue | $0 |
+| Referrer grouping shown | Direct, email, instant messages |
+| Country | United States |
+| Views attributed to country | 19 |
+| Country sales / revenue | 0 / $0 |
+| Downloads section | “Nothing yet” |
+
+The copied dashboard note says browser views are counted once per day in UTC per product in the cart, and purchases are matched from the first checkout visit that day until 24 hours after the last visit. It also says purchase statistics are updated daily.
+
+**Interpretation limits**
+- The product selector text does not identify which individual listing(s) the 19 views belong to. Do not attribute all 19 views to each of the four products or to a specific product.
+- The source grouping is shown as Direct, email, instant messages; it does not establish which channel generated each individual view.
+- The report shows 19 views from the United States, but it does not establish buyer intent, checkout starts, unique people across the full date range, or why no sale occurred.
+- The downloads panel shows “Nothing yet”; do not claim any buyer downloads occurred in this view.
+- The date range is transcribed exactly as supplied; timezone note states UTC for the checkout attribution rule, not necessarily the dashboard display timezone.
+- This is owner-supplied dashboard evidence, not an independently queried marketplace report.
+
+**Current evidence-based growth priority:** identify the selected product(s) and capture product-level views, checkout visits/starts if exposed, and source breakdown before changing prices or spending on ads. Then review the buyer-facing page and checkout path for the exact product with traffic. No cause for zero sales is asserted from this snapshot alone.
