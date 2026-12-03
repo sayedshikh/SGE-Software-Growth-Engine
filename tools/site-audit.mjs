@@ -40,6 +40,7 @@ for (const file of files) {
     if (!clean) continue;
     let target = clean.startsWith('/') ? clean.slice(1) : path.normalize(path.join(path.dirname(file), clean));
     target = target.replaceAll('\\', '/');
+    if (clean.endsWith('/') || target.endsWith('/')) target += 'index.html';
     if (!fileSet.has(target) && !htmlSet.has(target)) {
       issues.push({ type: 'missing-local-target', file, ref, target });
       continue;
