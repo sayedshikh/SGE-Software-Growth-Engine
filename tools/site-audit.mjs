@@ -38,7 +38,7 @@ for (const file of files) {
     const [rawPath, rawFragment] = ref.split('#');
     const clean = decode(rawPath.split('?')[0]);
     if (!clean) continue;
-    let target = clean.startsWith('/') ? clean.replace(/^\//, '') : path.normalize(path.join(path.dirname(file), clean));
+    let target = clean.startsWith('/') ? clean.slice(1) : path.normalize(path.join(path.dirname(file), clean));
     target = target.replaceAll('\\', '/');
     if (!fileSet.has(target) && !htmlSet.has(target)) {
       issues.push({ type: 'missing-local-target', file, ref, target });
