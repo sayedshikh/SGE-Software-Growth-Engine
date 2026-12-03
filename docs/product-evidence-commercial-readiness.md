@@ -145,3 +145,48 @@ Payhip's note states that visitor analytics do not include visits made by the ow
 - This is owner-supplied dashboard text, not an independently queried Payhip report.
 
 **Next measurement step:** repeat the report with one product selected at a time for the same date range. Capture product-level views, orders, revenue, referrers and checkout starts where shown. Keep the aggregate report as a separate baseline.
+
+
+## SC145 — Cross-marketplace measurement protocol
+
+Use the same reporting window wherever the platform allows it. Prefer a fixed 7-day or calendar-month window and write the exact start/end dates and timezone into every capture. Do not compare reports with mismatched periods.
+
+### Capture sequence
+
+1. Keep an **all-products aggregate** capture for context.
+2. Select exactly one product in the product filter.
+3. Record platform, exact product title, seller listing URL, selected period, timezone, capture date/time and the visible filter state.
+4. Capture views, unique visitors/customers if available, checkout visits/starts, orders, sales/revenue, refunds, downloads and referrers. Record unavailable metrics as `Not shown`, not zero.
+5. Repeat independently for each listing. Do not carry metrics from the aggregate report into a product row.
+6. Keep seller dashboard data distinct from buyer-facing listing checks and artifact/release verification.
+
+### Product-level capture register
+
+| Platform | Product | Exact period + timezone | Views | Unique visitors/customers | Checkout starts | Orders | Revenue | Refunds | Downloads | Top source | Evidence status |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|
+| Payhip | FCC Self-Hosted v1.0.1 | Pending | — | — | — | — | — | — | — | — | Awaiting product filter capture |
+| Payhip | FCC Android | Pending | — | — | — | — | — | — | — | — | Awaiting product filter capture |
+| Payhip | FCC Excel | Pending | — | — | — | — | — | — | — | — | Awaiting product filter capture |
+| Gumroad | FCC Self-Hosted v1.0.1 | Pending | — | — | — | — | — | — | — | — | Awaiting product filter capture |
+| Gumroad | FCC Android | Pending | — | — | — | — | — | — | — | — | Awaiting product filter capture |
+| Gumroad | FCC Excel | Pending | — | — | — | — | — | — | — | — | Awaiting product filter capture |
+| Gumroad | CleanSubtitle AI | Pending | — | — | — | — | — | — | — | — | Awaiting product filter capture |
+
+### Interpretation rules
+
+- **Views with zero checkout starts:** insufficient evidence of product-page persuasion or price resistance; first inspect whether the page CTA is visible, the offer is clear and the traffic is qualified. Do not change price based on this alone.
+- **Checkout starts with zero orders:** investigate checkout friction, payment methods, trust, terms, delivery expectations and technical errors before changing product positioning.
+- **Orders with zero/low downloads:** investigate delivery email, buyer access, file availability and support issues.
+- **Low views:** improve qualified distribution and discoverability only after confirming the listing is correct and the product can fulfill its promise.
+- **Conversion rate:** use the platform's own definition and denominator. Do not calculate a blended cross-platform conversion rate from incompatible analytics.
+- **Small samples:** treat early percentages as directional only; one or two visits are not enough to support strong conclusions.
+- **Refunds and chargebacks:** track separately from gross sales; do not report gross revenue as net income.
+
+### Next decision gate
+
+Do not start paid advertising, reduce prices, or rewrite all product pages until:
+1. at least one product-specific report is captured per active listing,
+2. the corresponding buyer-facing listing is checked for message, price, version and delivery clarity, and
+3. the current package is verified against the claims being promoted.
+
+This protocol is a measurement aid, not evidence that any metric has already been collected.
