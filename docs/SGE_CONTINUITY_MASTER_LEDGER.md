@@ -271,3 +271,15 @@ SGE Growth Radar active hourly at minute 26; avoid duplicating it. Continuity Re
 - This batch is documentation-only. No article pages, navigation, sitemap, structured data, analytics connections, Search Console submissions, publishing, merge or deployment were performed.
 - New editorial system commit: `b9f9b654a61f40518c2eaa33bd8f021f106dc90c`.
 - Next implementation batch: inspect the current site article/blog architecture, templates, navigation and sitemap on the review branch; then implement a restrained Engineering Stories index and first evidence-approved article, with SEO metadata and static validation. Keep PR #1 draft and do not merge/deploy.
+
+
+## SC147 — First expanded engineering case study & editorial hub integration (2026-12-03)
+- Inspected the existing `engineering-stories.html`, `engineering-problem-series.html`, `fcc-sqlite-timeout-investigation.html`, `sitemap.xml` and shared stylesheet before editing; reused the existing story architecture rather than creating a duplicate blog system.
+- Expanded the SQLite timeout retrospective into a more substantial educational case study: what the four-second timeout does and does not establish, asynchronous readiness concepts, a clearly labeled illustrative shared-promise pattern, practical investigation checks, FAQs, related reading and explicit verification limitations.
+- Added TechArticle JSON-LD and article Open Graph metadata, unique descriptive title/description, canonical URL, visible publication date, and sitemap lastmod for the article.
+- Improved the Engineering Stories hub description and linked the chronological Engineering Problem Series. Linked the SQLite case study directly from its FCC series episode.
+- Important evidence boundary: the article does not claim a newly reproduced Android test, proven root cause, conclusively fixed timeout, or production readiness. The code sample is an illustrative pattern, not represented as the exact product source.
+- Commits: article `a9da90ac4b87c01d220cde0ecccc1ea417facdcc`; stories hub `a67357598feafba7c7eed94bcdc5a060b8ccbd07`; problem-series link `dfe80fe29a88a76a2dbf214b7e4c0e129e5281b7`; sitemap `d23fb306c52021821eae56165d1a758dfd7b943d`.
+- Branch head verified at `d23fb306c52021821eae56165d1a758dfd7b943d`. PR #1 remains open; no merge or deployment performed.
+- Verification status: a documentation-link-check workflow run was observed in progress against an earlier head (`dfe80fe...`) while the latest head was `d23fb306...`; no passing result is claimed for the latest head. Browser/mobile QA, structured-data validation and full-site static audit remain pending.
+- Next: check the workflow result and run/trigger validation for the latest branch head; inspect the next story's primary project evidence before drafting. Continue with the Local-First / Offline Architecture article only after source-level evidence review.
