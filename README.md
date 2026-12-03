@@ -27,7 +27,7 @@
 
 ## Product status
 
-The products currently listed for sale in the portfolio are completed products, according to the owner. Software Growth Engine (SGE) itself is actively developed. The cumulative self-hosted source and its verification reports are maintained separately from this public marketing repository. Public claims are limited to documented and tested capabilities. Browser-level and live-source checks may remain outstanding for individual workflows.
+Freelance Command Center editions have marketplace listings, but this repository does not independently verify the current downloadable packages, release integrity, installation, runtime behavior, license terms or checkout. A listing is not proof of commercial or technical release readiness. Confirm current price, availability and terms on the seller page. CleanSubtitle AI has a listing link but remains in development and is not presented as a finished commercial product. Software Growth Engine (SGE), SubAI Pro, RechnungPilot DE and CRM & Automation Center editions are also in development. Public claims are limited to documented scope and verified evidence; browser-level, live-source and commercial acceptance may remain outstanding for individual workflows.
 
 ## Public website
 
@@ -83,7 +83,7 @@ Documentation and marketing assets in this repository are released under [CC BY 
 - CRM & Automation Center — Enterprise — self-hosted business/CRM/operations platform; active development.
 - CRM & Automation Center — Essential — distinct early-stage simpler CRM for freelancers and small businesses.
 - Software Growth Engine (SGE) — guided research, opportunity and campaign workflow; active development.
-- CleanSubtitle AI — commercial listing exists; current release/package readiness requires verification.
+- CleanSubtitle AI — a commercial listing link exists; active development continues and current source, package and checkout readiness are not verified. It is not offered here as a finished product.
 
 ## Site Intelligence & Internal Link Graph
 - [Internal Link Graph Workspace](https://sayedshikh.github.io/SGE-Software-Growth-Engine/site-intelligence-link-graph.html) — analyze supplied internal-link data, orphan risk, reachability and unknown targets. Not a live crawler.\n\n## Public discovery & repository growth
