@@ -306,3 +306,15 @@ SGE Growth Radar active hourly at minute 26; avoid duplicating it. Continuity Re
 - Commit for the SC149 evidence report: `987c5b62894bf8853f0f57eb5cce1c651f6eb0c7`.
 - No product source was edited. No migration, seed, database write, build, install, Android device test, live network test, deployment or merge occurred.
 - Next: resolve the FCC database-adapter mismatch in its authorized engineering workflow, identifying the exact release target before edits. For RechnungPilot DE, locate the controlled source import/evidence workbench and approved architecture/test records. Once the primary implementation is coherent, run owner-approved offline, persistence, backup/restore and install/update acceptance tests. Only then decide whether a product-specific article is evidence-supported; meanwhile a neutral educational article may be drafted without product readiness claims.
+
+
+## SC150 — Local-first vs offline-first educational guide (2026-12-04)
+- Recovered the SC149 stopping point and confirmed the review branch `sc124-portfolio-integration` and Draft PR #1 remain the intended review surface. No merge or deployment authorization exists.
+- Researched primary conceptual references: Ink & Switch's foundational local-first software essay and Android Developers' official offline-first architecture guidance. The article distinguishes local-first data ownership/agency principles from offline-first core workflow availability without network access; it covers local/network data sources, synchronization, conflicts, queued writes and verification.
+- Created `site/local-first-vs-offline-first-software.html` with unique title/description, canonical URL, Open Graph metadata, TechArticle JSON-LD, visible date, source links, internal links, buyer questions and an evidence checklist.
+- Added the article to the Engineering Stories hub and Engineering Problem Series hub, and added its canonical URL with lastmod 2026-12-04 to `site/sitemap.xml`.
+- The article is intentionally general and educational. It does not claim that FCC, RechnungPilot DE or any other portfolio product is local-first/offline-ready. Product-specific claims remain blocked by SC148/SC149 evidence gaps.
+- Article source references: https://www.inkandswitch.com/essay/local-first/ ; https://developer.android.com/topic/architecture/data-layer/offline-first ; https://developer.android.com/docs/quality-guidelines/build-for-billions/connectivity
+- Article creation commit: `16945ff28ef6a872f9263855bddc577a29fad59b`.
+- Pending: static site audit and documentation-link check against the latest resulting branch head; inspect workflow logs and report exact outcomes. Browser/mobile QA, accessibility, performance, structured-data validation and live deployment acceptance are not claimed.
+- Engineering track unchanged: FCC database-adapter mismatch remains unresolved; exact commercial release target must be identified before edits. No migration, seed, database write, build, installation, Android device test, live network action, merge or deployment occurred.
