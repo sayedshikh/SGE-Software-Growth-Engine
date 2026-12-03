@@ -232,3 +232,13 @@ SGE Growth Radar active hourly at minute 26; avoid duplicating it. Continuity Re
 - No seller account settings, listings, prices or files were changed. No purchase, seller login action, external message, paid action, merge or deployment was performed.
 - Next data batch: obtain dashboard reporting-period ranges and product-level views/refunds/conversion; inspect public buyer-facing listings; then inspect current downloadable artifacts and hashes with owner approval. Do not infer reasons for zero sales from the supplied totals alone.
 - Commit adding matrix: `bbe48f8f0af67c39e7e8e1b969339aed4411c396`.
+
+
+### SC145 — Additional Gumroad Analytics evidence supplied by owner
+- Added the owner's Gumroad Analytics text snapshot to `docs/product-evidence-commercial-readiness.md`: 19 views, 0 sales, 0% conversion, $0 total; referrer grouping shown as direct/email/instant messages; country breakdown shows United States with 19 views, 0 sales and $0; downloads panel says “Nothing yet”.
+- Preserved the dashboard's date range verbatim as `3/1/2026 – 3/12/2026` because the copied localized date representation conflicts with chart-axis text (`Nov 3, 2026` to `Today`). No date normalization or inferred reporting period was applied.
+- Product selector text is “Choose products…” and does not identify an individual product selection. Therefore the 19 views are not attributed to a specific listing or distributed across the four Gumroad products.
+- Recorded the dashboard's attribution explanation: browser counted once per day in UTC per product in cart; purchase matching begins with first checkout visit that day and extends until 24 hours after last visit; statistics update daily.
+- Interpretation: evidence of 19 dashboard-counted views with no matched sales in the displayed report; not evidence of 19 unique people, 19 checkout starts, or a known cause for zero sales. “Nothing yet” in downloads is preserved as the dashboard label.
+- Next priority: obtain a product-specific analytics view (select one listing at a time), identify the actual date range, and capture checkout visits/starts and source breakdown if available. Review that exact buyer-facing listing before changing price or considering paid traffic.
+- Matrix update commit: `a00e349ac5032bf4251a7e55faf50eddf90bc817`.
