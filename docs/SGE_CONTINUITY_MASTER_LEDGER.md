@@ -251,3 +251,10 @@ SGE Growth Radar active hourly at minute 26; avoid duplicating it. Continuity Re
 - Report is an all-products aggregate and does not identify which individual Payhip product received the one counted view. Product-level reporting is still required.
 - Interpretation remains limited to this month and the displayed aggregate. No lifetime sales, cause of no sales, buyer intent or product-level performance is inferred.
 - Matrix update commit: `2faaa44fedee5be38648b73dd302ce5f13fac0f5`.
+
+
+### SC145 — Measurement protocol and next decision gate
+- Added a cross-marketplace measurement protocol to `docs/product-evidence-commercial-readiness.md`: fixed date/timezone capture, all-products baseline kept separate, one-product-at-a-time filters, exact metric capture, explicit “Not shown” handling, and a seven-listing capture register for Payhip/Gumroad.
+- Added interpretation rules for views/no checkout, checkout/no order, order/no download, low views, incompatible conversion denominators and small samples. The protocol explicitly blocks premature price cuts, paid ads or wholesale page rewrites until product-level data, buyer-facing listing review and artifact verification are available.
+- This is a process/control improvement only. No analytics values were invented or filled into the pending product rows.
+- Matrix protocol update commit: `059ebfd600c8660acfe916b2a7bf00bd75ade5c0`.
