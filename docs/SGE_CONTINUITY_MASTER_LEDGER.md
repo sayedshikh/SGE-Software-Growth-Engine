@@ -318,3 +318,13 @@ SGE Growth Radar active hourly at minute 26; avoid duplicating it. Continuity Re
 - Article creation commit: `16945ff28ef6a872f9263855bddc577a29fad59b`.
 - Pending: static site audit and documentation-link check against the latest resulting branch head; inspect workflow logs and report exact outcomes. Browser/mobile QA, accessibility, performance, structured-data validation and live deployment acceptance are not claimed.
 - Engineering track unchanged: FCC database-adapter mismatch remains unresolved; exact commercial release target must be identified before edits. No migration, seed, database write, build, installation, Android device test, live network action, merge or deployment occurred.
+
+
+## SC151 — Offline & Local-First verification framework (2026-12-04)
+- Created `docs/SC151-offline-local-first-verification-framework.md` as a portfolio-wide release acceptance framework. It defines evidence vocabulary (Verified PASS/FAIL, Partial, Owner-reported, Source-observed, Planned, Not tested, Not applicable) and mandatory evidence fields.
+- Added structured test matrix groups: LF local persistence/lifecycle; OF offline core workflows; SY synchronization/recovery; CR conflict/concurrency; BR backup/restore/portability; UP upgrade/migration/rollback; SP security/privacy/data ownership.
+- Added a product applicability register for FCC Android, FCC Self-Hosted, FCC Excel, RechnungPilot DE, SubAI Pro, CleanSubtitle AI, CRM Enterprise and SGE Starter, based only on reviewed records. All remain Not tested/Not verified where no release-level acceptance evidence exists; no lifecycle status was upgraded.
+- Preserved critical constraints: FCC Android release identity and SQLite/PostgreSQL mismatch must be resolved before edits; RechnungPilot A23 non-persistent CSV preview is not persistence proof; CRM v23 and migrations 008–012 remain NO-GO absent review/approval; no migration/seed authorization is granted.
+- The framework is a requirements artifact only. No product test, build, install, live network request, database write, migration/seed, seller-account change, external publication, merge or deployment occurred.
+- Framework commit: `926a5e5633276a60d6de6eb914876dee7ae40a3c`.
+- Next: run and inspect static site audit and documentation-link check on the resulting latest review-branch head; inspect exact workflow/job results before claiming passes. Then select the safest product-specific evidence batch only after exact artifact identity is available and required owner approvals are obtained.
