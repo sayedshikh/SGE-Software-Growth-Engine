@@ -242,3 +242,12 @@ SGE Growth Radar active hourly at minute 26; avoid duplicating it. Continuity Re
 - Interpretation: evidence of 19 dashboard-counted views with no matched sales in the displayed report; not evidence of 19 unique people, 19 checkout starts, or a known cause for zero sales. “Nothing yet” in downloads is preserved as the dashboard label.
 - Next priority: obtain a product-specific analytics view (select one listing at a time), identify the actual date range, and capture checkout visits/starts and source breakdown if available. Review that exact buyer-facing listing before changing price or considering paid traffic.
 - Matrix update commit: `a00e349ac5032bf4251a7e55faf50eddf90bc817`.
+
+
+### SC145 — Additional Payhip Analytics funnel evidence supplied by owner
+- Added Payhip Analytics report for “All products”, period “This month” (1 December 2026 to today): 1 total view, 0 unique customers, 0 orders, $0 sales, no transactions; top referrer Direct with 1 visit, 0 orders and 0% conversion; funnel shows 1 view, 0 checkout starts and no completed purchase.
+- Preserved Payhip's note that visitor analytics exclude visits made by the owner while logged in. This may explain why the view count differs from the owner's own browsing, but does not explain the absence of checkout starts.
+- Geographic map text arrived as `1111` and is uninterpretable; no location inference recorded.
+- Report is an all-products aggregate and does not identify which individual Payhip product received the one counted view. Product-level reporting is still required.
+- Interpretation remains limited to this month and the displayed aggregate. No lifetime sales, cause of no sales, buyer intent or product-level performance is inferred.
+- Matrix update commit: `2faaa44fedee5be38648b73dd302ce5f13fac0f5`.
