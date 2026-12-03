@@ -167,3 +167,12 @@ Possible later revenue diversification, only relevant/transparent: software sale
 
 ## Automation/continuity
 SGE Growth Radar active hourly at minute 26; avoid duplicating it. Continuity Requirements Review weekly; MAH Continuity Audit weekly. Don't create redundant monitoring automations. When continuing, recover this ledger, inspect current repository/branch state, and work from exact unfinished item.
+
+## SC140–SC141 website execution update (2026-12-03)
+- SC140: Reworked `tools/site-audit.mjs` to treat `noindex` pages as outside public sitemap coverage and public orphan reporting; resolve directory links such as `./` to their index page; retain link, fragment, metadata, canonical and sitemap checks.
+- SC140 verification: GitHub Actions run 47204492542 passed on commit `87f4980ecf3e56d9f091ff943ec06109d0631b76`. Reported 65 HTML files, 59 indexable, 6 noindex, 60 sitemap entries, 422 internal page edges, 0 blocking issues. 18 non-blocking metadata notices remain. Four public orphan candidates were identified for contextual linking.
+- SC141: Linked External Signal Intelligence from the homepage; linked Android and self-hosted freelance problem guides from their relevant portfolio entries; linked the zero-budget growth stack guide from Free Tools.
+- SC141 correction: CleanSubtitle AI is in development and must not be described as a finished/commercially ready product. A seller listing does not establish package or checkout readiness.
+- Latest SC141 commits: homepage `2ee388f2489533d0764397b9a76e02813867054d`; portfolio `5d5c57d134bfe4b1b8d64b56881b78e2f1b55ba0`; free tools `9ff81f7e9d0e9453fb4622d19e32d367149a8c9c`. These are review-branch commits only.
+- Pending verification: audit runs triggered by SC141 changes must complete on the latest branch head. Re-run orphan analysis after the new links. Remaining orphan candidates expected to be reviewed individually, not hidden by weakening the audit.
+- Next: complete SC141 link and metadata repair; add accurate canonicals to the nine public product/SGE pages currently flagged; keep noindex workbench pages outside public sitemap; review CleanSubtitle AI status consistency across every portfolio/product page; then run static audit. Browser/mobile, accessibility, performance, external links, search indexing, checkout and analytics are still unverified. PR #1 remains draft; no merge or deployment authorized.
