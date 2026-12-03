@@ -112,3 +112,36 @@ The copied dashboard note says browser views are counted once per day in UTC per
 - This is owner-supplied dashboard evidence, not an independently queried marketplace report.
 
 **Current evidence-based growth priority:** identify the selected product(s) and capture product-level views, checkout visits/starts if exposed, and source breakdown before changing prices or spending on ads. Then review the buyer-facing page and checkout path for the exact product with traffic. No cause for zero sales is asserted from this snapshot alone.
+
+
+## Additional owner-supplied Payhip Analytics report (2026-12-03)
+
+**Selected product filter:** All products.  
+**Selected period:** This month — 1 December 2026 to today (as shown in the supplied report).
+
+| Metric | Payhip value |
+|---|---:|
+| Total views | 1 |
+| Unique customers | 0 |
+| Total orders | 0 |
+| Total sales | $0 |
+| Transactions | No transactions during this period |
+| Top referrer | Direct |
+| Referrer visits | 1 |
+| Referrer orders | 0 |
+| Referrer conversion | 0% |
+| Checkout starts | 0 |
+| Completed purchases | 0 |
+
+The report's funnel text states: one view, zero checkout starts, and no completed purchase. The geographic map text was copied as `1111`; it is not interpretable and no country-level conclusion is recorded.
+
+Payhip's note states that visitor analytics do not include visits made by the owner while logged in.
+
+**Interpretation limits**
+- This is an all-products aggregate, not a product-level report. It does not identify which of the three visible store products received the single counted view.
+- One counted view and zero checkout starts means the supplied report shows no observed progression into checkout during this period. It does not explain why the visitor did not proceed.
+- The view count may exclude the owner's logged-in visits, per Payhip's note.
+- No conversion cause, product preference, visitor identity, or lifetime sales conclusion is inferred.
+- This is owner-supplied dashboard text, not an independently queried Payhip report.
+
+**Next measurement step:** repeat the report with one product selected at a time for the same date range. Capture product-level views, orders, revenue, referrers and checkout starts where shown. Keep the aggregate report as a separate baseline.
