@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, sc124-portfolio-integration]
+    branches: [main, sc124-portfolio-integration, sc156-fcc-visual-evidence]
   workflow_dispatch:
 
 permissions:
