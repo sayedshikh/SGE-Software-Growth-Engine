@@ -381,3 +381,14 @@ SGE Growth Radar active hourly at minute 26; avoid duplicating it. Continuity Re
 - Deployment evidence: Pages deployment run `47335581101` succeeded for PR #1 merge commit `4cbacaa...`; the later SC137 merge commit and subsequent ledger update do not yet have an observed Pages deployment run in the current lookup. Therefore do not claim the new buyer guide and SC137 links are live until deployment for the current main head is observed or the live URL is manually checked in a browser.
 - Current main contains the merged buyer guide and sitemap URL; SC154/SC155 ledger records are present. Static audit and Markdown link checks pass for the latest ledger update.
 - Next: first verify Pages deployment status for current main. Then complete an approved, verifiable binary upload path and responsive gallery. After visual assets, continue FCC engineering-story chronology at SC140 (login flow/redirect loop), inspecting exact primary commits and test records before drafting. Do not alter product source/runtime, marketplace listings, or external distribution.
+
+
+## SC157 — Portfolio Strategy & SEO Audit (2026-12-04)
+- Review branch: `sc157-portfolio-strategy-seo`, branched from `main`; separate from SC156 FCC gallery work.
+- Reviewed homepage, portfolio, free tools, engineering stories, development updates, About, SEO/content/growth workspaces, robots, sitemap, static audit script and continuity records.
+- Verified source inventory: 69 HTML files and 64 sitemap URL entries on main at review time.
+- Found homepage listed under both root URL and `index.html`, while canonical points to root. SC157 normalizes the sitemap to root canonical URL and preserves other entries.
+- Added `docs/sc157-portfolio-strategy-seo-audit.md` with evidence, diagnosis, priorities and verification boundaries.
+- Strategic decisions: keep general portfolio distinct from SGE application; separate audience journeys; prioritize genuine engineering stories and dated verified updates; distinguish manual worksheets from live services; avoid thin/duplicate SEO pages; measure only from connected owner-controlled data.
+- No PR, merge, deployment, external publication or analytics/Search Console connection.
+- Next: add SC157 branch to site audit and link-check workflow push triggers, then verify workflow results; continue navigation/CTA and mobile UX audit.
