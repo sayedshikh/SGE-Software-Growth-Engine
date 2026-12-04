@@ -1,7 +1,7 @@
 name: Documentation link check
 on:
   push:
-    branches: [main]
+    branches: [main, sc157-portfolio-strategy-seo]
   pull_request:
   workflow_dispatch:
 permissions:
