@@ -401,7 +401,7 @@ SGE Growth Radar active hourly at minute 26; avoid duplicating it. Continuity Re
 - Standardized navigation/brand presentation on all three FCC edition pages to match the general Software Portfolio site; added Buyer Guide navigation and an edition-comparison/buyer-check CTA.
 - Updated Free Tools CTA to lead first to the FCC Buyer Guide, then to portfolio listings.
 - Fixed malformed nested paragraph opening in Engineering Stories hub.
-- GitHub Actions for latest homepage commit `9f44e61396c224ef1eaf3a4a459fd508ab5d6bf3`: Documentation Link Check PASS (run 47342762211); Static Site Audit still in progress at ledger update (run 47342762315). Earlier commits in same batch also show PASS for both workflows, but final-head static audit must be confirmed separately.
+- GitHub Actions for final site-change commit `9f44e61396c224ef1eaf3a4a459fd508ab5d6bf3`: Documentation Link Check PASS (run 47342762211) and Static Site Audit PASS (run 47342762315). Both checks completed successfully for the exact same site-change head SHA. The later ledger-only commit records these results and does not alter site files.
 - Branch comparison: 13 commits ahead, 0 behind main. Files changed in SC157: workflows, ledger, strategy audit, sitemap, homepage, portfolio journey pages, and three FCC edition pages.
 - No PR opened, merge, or deployment. Browser-rendered mobile/desktop review remains outstanding.
 - Next: confirm latest static audit result; perform a final navigation/metadata/content-accuracy pass; then prepare a draft PR only after visual review and explicit user approval to open it.
