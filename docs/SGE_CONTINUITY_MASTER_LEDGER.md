@@ -393,3 +393,15 @@ SGE Growth Radar active hourly at minute 26; avoid duplicating it. Continuity Re
 - Verified Actions on latest head `52213c8...`: Static Site Audit run `47338923812` PASS (job `145061382924`); Documentation link check run `47338923963` PASS (job `145061385651`). These are the workflows' configured checks only, not browser/rendered, accessibility, external-link or deployment acceptance.
 - No PR has been opened; no merge or Pages deployment occurred. Branch remains a review branch.
 - Next: establish a byte-exact binary transfer path for the three local WebP files; upload and verify their remote blob contents before adding three gallery entries. Then perform rendered/visual review if a browser-capable environment becomes available. Only after the complete gallery and scoped checks are verified should a PR be considered. Keep merge/deploy gated by explicit approval.
+
+
+## SC156 — Binary gallery completion correction (2026-12-04)
+- This entry supersedes the earlier SC156 statements above that the three remaining WebP assets were not uploaded and that their gallery references must remain pending.
+- Owner completed the GitHub web upload on branch `sc156-fcc-visual-evidence`. Verified remote directory `site/assets/fcc/` contains all nine gallery assets, including:
+  - `analytics-thumb.webp` — 4,958 bytes; Git blob SHA `70485eb8368473c207f58c2a7de8331e0d01a21d`.
+  - `pricing-calculator-thumb.webp` — 4,820 bytes; Git blob SHA `b9b1dc5647e72f85802fb3b8073979e028eecff0`.
+  - `time-tracking-thumb.webp` — 5,316 bytes; Git blob SHA `2751ad8dcb38ae0cecc7bf52946aa242065079b5`.
+- Updated `site/fcc-buyer-confidence.html` on this branch to add the three verified image references, descriptive alt text and neutral captions; revised the gallery note. Update commit: `5e108932b8ed8910093a16c542f0cf5dc7992b04`; new page blob SHA: `7095eba6e6766e03ff9738d8e233d4f7677f8831`.
+- The gallery now contains nine image entries. The three new asset paths were confirmed in the branch directory listing before references were added.
+- Workflow run lookup for this exact commit returned no push runs at the time of this ledger update. Do not mark CI as passed for this commit until fresh run results are observed. Earlier PASS results apply only to commit `52213c8...`.
+- No PR, merge to `main`, or deployment has been performed. Next: verify the new commit's static-site and link-check workflow results; then review rendered page/gallery at mobile and desktop widths if browser-capable verification is available. Keep merge/deployment gated by explicit approval.
