@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="RechnungPilot DE: ein in Entwicklung befindlicher Ansatz für selbstbestimmtes Eingangsrechnungsmanagement in deutschen Unternehmen.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://sayedshikh.github.io/SGE-Software-Growth-Engine/rechnungpilot-de-de.html">
+<link rel="stylesheet" href="styles.css">
+<title>RechnungPilot DE | Eingangsrechnungsmanagement unter eigener Kontrolle</title>
+</head>
+<body>
+<header class="nav">
+<a class="brand" href="index.html">Software Portfolio<span>Produkte · Projekte · Engineering</span></a>
+<nav><a href="portfolio.html">Portfolio</a><a href="engineering-stories.html">Engineering</a><a href="development-updates.html">Updates</a><a href="contact.html">Kontakt</a></nav>
+</header>
+<main class="content">
+<section class="hero">
+<span class="eyebrow">Für Unternehmen in Deutschland · In Entwicklung</span>
+<h1>Eingangsrechnungen.<br><em>Unter Ihrer Kontrolle.</em></h1>
+<p class="lead">RechnungPilot DE ist ein deutsches Produktprojekt für das Eingangsrechnungsmanagement. Der Ansatz richtet sich an Unternehmen, die ihre Rechnungsprozesse und ihre Daten in der eigenen IT-Umgebung kontrollieren möchten.</p>
+<div class="actions">
+<a class="button primary" href="#produktansatz">Produktansatz ansehen</a>
+<a class="button secondary" href="https://github.com/sayedshikh/rechnungpilot-de">Technisches Repository</a>
+</div>
+<p class="quiet">Produktstatus: aktive Entwicklung und technische Validierung. Noch keine Freigabe als produktionsreife oder kommerziell verfügbare Version.</p>
+</section>
+
+<section class="section" id="produktansatz">
+<span class="eyebrow">Produktidee</span>
+<h2>Accounts Payable mit lokaler Datenkontrolle.</h2>
+<p>RechnungPilot DE konzentriert sich auf Eingangsrechnungen und Accounts-Payable-Abläufe. Die Produktstrategie verbindet einen klar abgegrenzten fachlichen Schwerpunkt mit einer Architektur, die den Betrieb in der eigenen Umgebung ermöglichen soll.</p>
+<div class="steps">
+<article><span>01 · FACHLICHER FOKUS</span><h3>Eingangsrechnungen</h3><p>Ein spezialisierter Produktansatz für die Bearbeitung eingehender Rechnungen und zugehörige Geschäftsvorgänge.</p></article>
+<article><span>02 · BETRIEBSMODELL</span><h3>Self-Hosted als Ziel</h3><p>Unternehmen sollen die Betriebsumgebung selbst bestimmen können. Installations- und Betriebsfreigabe sind noch Gegenstand der Validierung.</p></article>
+<article><span>03 · DATENHOHEIT</span><h3>Lokale Kontrolle</h3><p>Die Architektur verfolgt Datenhoheit und lokale Verarbeitung als Leitprinzipien. Konkrete Sicherheitsgarantien werden nur nach separater Prüfung ausgewiesen.</p></article>
+</div>
+</section>
+
+<section class="section">
+<span class="eyebrow">Architektur</span>
+<h2>Modularer Monolith statt verteilter Komplexität.</h2>
+<p>Als technische Zielarchitektur ist ein Modular Monolith mit TypeScript, Node.js, PostgreSQL und Prisma festgelegt. Fachliche Module sollen innerhalb einer klar strukturierten Anwendung getrennte Verantwortlichkeiten behalten.</p>
+<div class="panel">
+<ul class="checks">
+<li>Modular Monolith als Architekturentscheidung</li>
+<li>PostgreSQL und Prisma als Datenzugriffs- und Persistenzbasis</li>
+<li>Self-Hosted und Data Sovereignty als Produktprinzipien</li>
+<li>Perpetual License als vorgesehenes kommerzielles Lizenzmodell</li>
+</ul>
+</div>
+<p class="quiet">Architekturentscheidungen und Zielprinzipien sind nicht gleichbedeutend mit einer vollständig implementierten, installierbaren oder abgenommenen Produktversion.</p>
+</section>
+
+<section class="section">
+<span class="eyebrow">Technische Nachweise</span>
+<h2>Prüfergebnisse mit klar abgegrenztem Geltungsbereich.</h2>
+<p>Im separaten Windows-CI-Arbeitszweig des Produktrepositories wurde ein nativer MSVC-Build und ein Laufzeit-Smoke-Test für die effektive Named-Pipe-DACL erfolgreich ausgeführt. Dieser Nachweis betrifft ausschließlich den getesteten Adapter- und ACL-Prüfumfang.</p>
+<p>Er ist kein Nachweis für vollständige Host-Witness-Integration, produktive Dienstisolation, Wiederherstellung, PostgreSQL-Produktionsbetrieb oder die gesamte Anwendung.</p>
+<p><a href="https://github.com/sayedshikh/rechnungpilot-de/actions">Windows-CI-Prüfläufe ansehen</a> · <a href="https://github.com/sayedshikh/rechnungpilot-de">Quell- und Engineering-Repository</a></p>
+</section>
+
+<section class="section">
+<span class="eyebrow">Compliance und Freigabe</span>
+<h2>Nachweise statt unbelegter Versprechen.</h2>
+<p>RechnungPilot DE beansprucht auf dieser Seite keine bestätigte GoBD-Konformität, XRechnung-Konformität oder EN-16931-Konformität. Solche Aussagen setzen eigenständige fachliche, rechtliche und technische Nachweise voraus.</p>
+<p>Auch vollständiger Offline-Betrieb, zertifizierte Sicherheitsisolation, Produktionsreife und kommerzielle Verfügbarkeit werden derzeit nicht als abgeschlossen dargestellt.</p>
+</section>
+
+<section class="section">
+<span class="eyebrow">Nächste Schritte</span>
+<h2>Die Entwicklung nachvollziehen.</h2>
+<p>Der aktuelle Entwicklungsstand, technische Änderungen und ausgewählte Prüfergebnisse werden schrittweise dokumentiert. Produktfreigabe und Veröffentlichung erfolgen erst nach Abschluss der dafür vorgesehenen Prüfungen.</p>
+<div class="actions">
+<a class="button primary" href="https://github.com/sayedshikh/rechnungpilot-de">RechnungPilot DE auf GitHub</a>
+<a class="button secondary" href="development-updates.html">Projekt-Updates</a>
+<a class="button secondary" href="engineering-stories.html">Engineering-Nachweise</a>
+</div>
+</section>
+</main>
+<footer><span>RechnungPilot DE · Produktprojekt</span><span><a href="index.html">Portfolio</a> · <a href="portfolio.html">Alle Projekte</a> · <a href="contact.html">Kontakt</a></span><small>Stand: Dezember 2026. Status- und Funktionsangaben beschreiben den dokumentierten Entwicklungsstand und ersetzen keine unabhängige Produkt- oder Compliance-Prüfung.</small></footer>
+</body>
+</html>
