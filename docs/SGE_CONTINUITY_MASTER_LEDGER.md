@@ -394,3 +394,14 @@ SGE Growth Radar active hourly at minute 26; avoid duplicating it. Continuity Re
 - Added `sc157-portfolio-strategy-seo` to push triggers in `.github/workflows/site-audit.yml` and `.github/workflows/link-check.yml`.
 - Sitemap recheck: 63 URL entries, zero duplicates, exactly one root homepage entry, zero `index.html` homepage entries. GitHub workflow runs were not returned for the latest commit at verification time; CI PASS is therefore not claimed.
 - Next: obtain static audit and link-check results (e.g. after authorized PR/check run); continue navigation/CTA and mobile UX audit.
+
+
+## SC157 — Visitor journey and product-navigation batch (2026-12-04)
+- Updated homepage with explicit audience paths for software buyers, developers/learners and freelancers, each linking to the relevant existing section.
+- Standardized navigation/brand presentation on all three FCC edition pages to match the general Software Portfolio site; added Buyer Guide navigation and an edition-comparison/buyer-check CTA.
+- Updated Free Tools CTA to lead first to the FCC Buyer Guide, then to portfolio listings.
+- Fixed malformed nested paragraph opening in Engineering Stories hub.
+- GitHub Actions for latest homepage commit `9f44e61396c224ef1eaf3a4a459fd508ab5d6bf3`: Documentation Link Check PASS (run 47342762211); Static Site Audit still in progress at ledger update (run 47342762315). Earlier commits in same batch also show PASS for both workflows, but final-head static audit must be confirmed separately.
+- Branch comparison: 13 commits ahead, 0 behind main. Files changed in SC157: workflows, ledger, strategy audit, sitemap, homepage, portfolio journey pages, and three FCC edition pages.
+- No PR opened, merge, or deployment. Browser-rendered mobile/desktop review remains outstanding.
+- Next: confirm latest static audit result; perform a final navigation/metadata/content-accuracy pass; then prepare a draft PR only after visual review and explicit user approval to open it.
