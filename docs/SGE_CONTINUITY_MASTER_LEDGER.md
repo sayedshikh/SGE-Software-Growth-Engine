@@ -352,3 +352,10 @@ SGE Growth Radar active hourly at minute 26; avoid duplicating it. Continuity Re
 - Created `docs/SC153-html-responsive-accessibility-source-review.md` (commit `7858c6b33b21c1a70f26bd682aa9e8e7d7cd50da`). No additional site code defect was sufficiently established in this sample, so no speculative styling/source change was made.
 - Not performed: full HTML parser validation, rendered browser/device QA, Android WebView, keyboard-only workflow execution, screen-reader checks, automated accessibility scan, performance audit, live deployment review. The sample cannot establish all pages defect-free.
 - Next: add a repeatable parser-based HTML structure check, then arrange browser viewport and keyboard/form acceptance using a browser-capable environment. Keep PR #1 draft; no merge/deploy, product runtime change, migration, seed, seller account change or external publication.
+
+
+## SC137 — FCC Buyer Confidence & Edition Clarity (2026-12-04)
+- Added `site/fcc-buyer-confidence.html` with a buyer guide comparing Excel, Android and Self-Hosted editions, owner-reported Android/Self-Hosted parity with explicit verification caveat, buyer responsibilities, evidence limits and pre-purchase checks.
+- Updated Android and Self-Hosted product pages with the same careful edition relationship wording and a buyer-guide link; added a portfolio entry point and sitemap URL.
+- Screenshots supplied by the owner document visible product UI only; they do not establish package integrity, security, compatibility, data durability or successful installation on every device. No independent certification, penetration test, broad device matrix, live checkout or current price verification is claimed.
+- No seller-page edits, external posts, paid actions or product runtime changes were performed.
