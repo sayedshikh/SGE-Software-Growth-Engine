@@ -387,8 +387,10 @@ SGE Growth Radar active hourly at minute 26; avoid duplicating it. Continuity Re
 - Review branch: `sc157-portfolio-strategy-seo`, branched from `main`; separate from SC156 FCC gallery work.
 - Reviewed homepage, portfolio, free tools, engineering stories, development updates, About, SEO/content/growth workspaces, robots, sitemap, static audit script and continuity records.
 - Verified source inventory: 69 HTML files and 64 sitemap URL entries on main at review time.
-- Found homepage listed under both root URL and `index.html`, while canonical points to root. SC157 normalizes the sitemap to root canonical URL and preserves other entries.
+- Found homepage represented by both root URL and `index.html`, then found two root entries after normalization. SC157 removed the duplicate and now has exactly one root canonical entry, zero duplicate URLs, and no `index.html` entry; other URLs were preserved.
 - Added `docs/sc157-portfolio-strategy-seo-audit.md` with evidence, diagnosis, priorities and verification boundaries.
 - Strategic decisions: keep general portfolio distinct from SGE application; separate audience journeys; prioritize genuine engineering stories and dated verified updates; distinguish manual worksheets from live services; avoid thin/duplicate SEO pages; measure only from connected owner-controlled data.
 - No PR, merge, deployment, external publication or analytics/Search Console connection.
-- Next: add SC157 branch to site audit and link-check workflow push triggers, then verify workflow results; continue navigation/CTA and mobile UX audit.
+- Added `sc157-portfolio-strategy-seo` to push triggers in `.github/workflows/site-audit.yml` and `.github/workflows/link-check.yml`.
+- Sitemap recheck: 63 URL entries, zero duplicates, exactly one root homepage entry, zero `index.html` homepage entries. GitHub workflow runs were not returned for the latest commit at verification time; CI PASS is therefore not claimed.
+- Next: obtain static audit and link-check results (e.g. after authorized PR/check run); continue navigation/CTA and mobile UX audit.
