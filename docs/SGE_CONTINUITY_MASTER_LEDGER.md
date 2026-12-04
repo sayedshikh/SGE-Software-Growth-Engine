@@ -352,3 +352,15 @@ SGE Growth Radar active hourly at minute 26; avoid duplicating it. Continuity Re
 - Created `docs/SC153-html-responsive-accessibility-source-review.md` (commit `7858c6b33b21c1a70f26bd682aa9e8e7d7cd50da`). No additional site code defect was sufficiently established in this sample, so no speculative styling/source change was made.
 - Not performed: full HTML parser validation, rendered browser/device QA, Android WebView, keyboard-only workflow execution, screen-reader checks, automated accessibility scan, performance audit, live deployment review. The sample cannot establish all pages defect-free.
 - Next: add a repeatable parser-based HTML structure check, then arrange browser viewport and keyboard/form acceptance using a browser-capable environment. Keep PR #1 draft; no merge/deploy, product runtime change, migration, seed, seller account change or external publication.
+
+## SC137 — FCC Buyer Confidence & Edition Clarity (2026-12-04)
+
+- Created review branch: `sc137-fcc-buyer-confidence`, based on `sc124-portfolio-integration`.
+- Added `site/fcc-buyer-confidence.html`: buyer guide comparing Excel, Android and Self-Hosted editions; documents owner-reported shared Android/Self-Hosted feature set, buyer responsibilities, evidence limits and pre-purchase checks.
+- Updated Android and Self-Hosted product pages to cross-link the buyer guide and explain the owner-confirmed edition relationship with explicit verification caveat.
+- Updated portfolio page with a buyer-guide entry point.
+- Added the buyer guide to `site/sitemap.xml`.
+- Claims discipline: owner-reported functionality testing is not presented as independent verification; supplied screenshots/video demonstrate visible UI only; no package hash, device matrix, security certification, independent penetration test, live checkout or current pricing verification is claimed.
+- No screenshots/video were added to the public repository because their original binary assets were not available in this GitHub write workflow; no placeholder image URLs were fabricated.
+- No merge, deployment, seller-page edit, external post, purchase or paid action performed.
+- Next: inspect current buyer guide and all changed files; run static audit and validate sitemap/link coverage; only then prepare visual asset integration when actual approved asset files and stable repository paths are available.
