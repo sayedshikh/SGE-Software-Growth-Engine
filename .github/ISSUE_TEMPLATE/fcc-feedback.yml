@@ -1,0 +1,68 @@
+name: FCC trial experience
+description: Share your experience after trying The Freelance Command Center
+title: "[FCC feedback]: "
+labels: ["product-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for trying The Freelance Command Center. Please share an honest account of your experience.
+        This submission creates a **public GitHub issue**. Do not include passwords, payment details, private customer data, license keys or other sensitive information.
+  - type: dropdown
+    id: overall_rating
+    attributes:
+      label: Overall experience
+      description: How would you rate your experience with the free web trial?
+      options:
+        - "5 - Excellent"
+        - "4 - Very good"
+        - "3 - Good"
+        - "2 - Needs improvement"
+        - "1 - Poor"
+    validations:
+      required: true
+  - type: textarea
+    id: tried_features
+    attributes:
+      label: What did you try?
+      description: Which parts of the program did you use?
+      placeholder: "For example: clients, projects, tasks, income, expenses..."
+    validations:
+      required: true
+  - type: textarea
+    id: positives
+    attributes:
+      label: What worked well?
+      placeholder: Tell us what you found useful or easy to use.
+    validations:
+      required: false
+  - type: textarea
+    id: problems
+    attributes:
+      label: What was confusing, difficult or not working?
+      description: Include steps to reproduce a problem, but remove private information.
+    validations:
+      required: false
+  - type: textarea
+    id: improvements
+    attributes:
+      label: What would you improve or add?
+    validations:
+      required: false
+  - type: dropdown
+    id: recommendation
+    attributes:
+      label: Would you recommend FCC to another freelancer?
+      options:
+        - "Yes"
+        - "Maybe"
+        - "No"
+    validations:
+      required: true
+  - type: checkboxes
+    id: publication
+    attributes:
+      label: Public feedback
+      options:
+        - label: I understand that this feedback will be submitted as a public GitHub issue.
+          required: true
