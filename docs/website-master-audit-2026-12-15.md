@@ -18,7 +18,7 @@ All other software products and concepts are in development and must not be pres
 
 - The site contains 72 HTML pages.
 - Six pages explicitly use `noindex,nofollow`: the five `research-workbench/` pages and `global-distribution-radar.html`.
-- The sitemap contains 67 URL entries: the root URL plus the indexable page set. The duplicate `index.html` homepage URL was removed in the preceding website batch.
+- The latest static audit reports 66 sitemap entries for 66 indexable HTML pages. The duplicate `index.html` homepage URL was removed in the preceding website batch.
 - The homepage, portfolio, FCC edition pages, comparison page and buyer guide provide the core commercial path.
 - The portfolio already separated FCC marketplace listings from projects in development, but its metadata and product registry did not consistently express the current commercial rule.
 - The product registry incorrectly marked CleanSubtitle AI as `completed_listed_for_sale`, even though the current portfolio classification is in development.
@@ -33,6 +33,7 @@ All other software products and concepts are in development and must not be pres
 - Updated `site/portfolio.html` metadata and headings to make FCC the only commercial product family and all other projects clearly developmental.
 - Removed the seller-purchase CTA and historical price from `site/problem-solving-subtitle-cleanup.html`; replaced them with project-status language and links to project details/development updates.
 - Updated homepage project labels and explanatory copy so SubAI Pro and CRM Enterprise are explicitly marked in development.
+- Corrected the remaining CleanSubtitle AI card in `site/portfolio.html`: it now states only that the project is in development and is not presented as an available purchase offer.
 - Updated `site/site-search.html` with a Projects in development category and reclassified CleanSubtitle AI accordingly.
 - Removed a remaining historical CleanSubtitle AI seller CTA from `site/distribution-copy-kit.html`; that page now labels the copy as internal development material and points to the project profile.
 - Scanned all 72 HTML pages for the historical CleanSubtitle Gumroad URL; no remaining references were found.
@@ -67,29 +68,29 @@ All other software products and concepts are in development and must not be pres
 
 ### P2 — Technical and mobile acceptance
 - Run the repository's `tools/site-audit.mjs site` against this branch and review missing local targets, fragments, metadata, sitemap coverage and orphan candidates.
-- Add the current marketing branches to the static-audit workflow only if the owner wants branch CI; current workflow branch filters do not include this branch.
+- The static-audit workflow now runs on this marketing branch. A dedicated Playwright Chromium smoke workflow checks the seven core buyer pages at 360, 390, 430 and 1365 CSS-pixel viewport widths, verifies page loads and H1 presence, checks horizontal overflow and confirms the expected seller-link destinations are present.
 - Test the homepage, comparison table, three edition pages, buyer guide, calculators and navigation on a real mobile viewport.
 - Verify keyboard navigation, focus visibility, form labels, contrast, image alternatives and horizontal overflow.
 - Inspect the actual live Pages deployment and seller checkout pages separately; source code alone cannot establish deployed behavior.
 
-## Static audit result — GitHub Actions run #192
+## Static audit result — GitHub Actions run #198
 
-- Result: PASS (latest workflow completed successfully).
-- Run: https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49406456725
+- Result: PASS (latest workflow completed successfully after the portfolio correction and browser-smoke workflow addition).
+- Run: https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49407325461
 - The job ran `node tools/site-audit.mjs site` against this branch: 72 HTML pages, 66 indexable, 6 noindex, 66 sitemap entries, 504 internal page edges, zero orphan candidates, 9 non-blocking metadata findings, zero blocking findings.
 - Non-blocking warnings: the noindex research-workbench metadata findings listed above; GitHub also emitted an upstream Node.js 20 action-runtime deprecation warning for the workflow's checkout/setup-node actions.
 
-## Marketplace destination check — GitHub Actions run #194
+## Marketplace destination check — GitHub Actions run #3
 
-- Run: https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49406456795
+- Run: https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49407224063
 - Result: no seller destination returned 404/410; all three Gumroad URLs returned HTTP 200.
 - All three Payhip URLs returned HTTP 403 to the automated GitHub runner and are therefore inconclusive, not confirmed broken and not confirmed working. They require manual browser verification before release.
 - The link checker now extracts the seller URLs from the current HTML, so the old CleanSubtitle seller destination disappeared from the latest six-URL check after its removal from the distribution copy kit.
 
 ## Known limitations / not tested
 
-- No visual browser or physical Android acceptance was performed.
-- GitHub Actions Static Site Audit was executed on this branch (run #192) and completed successfully.
+- Chromium browser smoke was executed against the branch's locally served static site at 360, 390, 430 and 1365 CSS-pixel widths across seven buyer-journey pages (run #1): https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49407325678. All 28 page/viewport checks passed with zero horizontal overflow, page-load failures, missing H1s, or missing seller-link destinations. Screenshots and a summary were uploaded as artifact `fcc-buyer-journey-browser-smoke` (artifact ID `16816311495`). This is automated viewport emulation, not physical Android-device acceptance or a human visual review.
+- GitHub Actions Static Site Audit was executed on this branch (run #198) and completed successfully.
 - Audit result: 72 HTML pages; 66 indexable; 6 noindex; 66 sitemap entries; 503 internal page edges; zero orphan candidates; 9 non-blocking metadata findings; zero blocking findings.
 - All 9 findings are confined to noindex research-workbench pages: five missing meta descriptions and four missing canonicals. These pages are excluded from public indexing; remediation is lower priority than the public commercial journey.
 - The audit reports no missing local targets or missing fragments; it also found no public sitemap coverage errors.
