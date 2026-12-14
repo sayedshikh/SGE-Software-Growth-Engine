@@ -34,6 +34,8 @@ All other software products and concepts are in development and must not be pres
 - Removed the seller-purchase CTA and historical price from `site/problem-solving-subtitle-cleanup.html`; replaced them with project-status language and links to project details/development updates.
 - Updated homepage project labels and explanatory copy so SubAI Pro and CRM Enterprise are explicitly marked in development.
 - Updated `site/site-search.html` with a Projects in development category and reclassified CleanSubtitle AI accordingly.
+- Removed a remaining historical CleanSubtitle AI seller CTA from `site/distribution-copy-kit.html`; that page now labels the copy as internal development material and points to the project profile.
+- Scanned all 72 HTML pages for the historical CleanSubtitle Gumroad URL; no remaining references were found.
 - Validated that the product registry parses as JSON and that CleanSubtitle AI has no sales URLs in that registry.
 
 ## Prioritized opportunities
@@ -72,10 +74,17 @@ All other software products and concepts are in development and must not be pres
 
 ## Static audit result — GitHub Actions run #192
 
-- Result: PASS (workflow completed successfully).
-- Run: https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49405983046
-- The job ran `node tools/site-audit.mjs site` against this branch.
+- Result: PASS (latest workflow completed successfully).
+- Run: https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49406456725
+- The job ran `node tools/site-audit.mjs site` against this branch: 72 HTML pages, 66 indexable, 6 noindex, 66 sitemap entries, 504 internal page edges, zero orphan candidates, 9 non-blocking metadata findings, zero blocking findings.
 - Non-blocking warnings: the noindex research-workbench metadata findings listed above; GitHub also emitted an upstream Node.js 20 action-runtime deprecation warning for the workflow's checkout/setup-node actions.
+
+## Marketplace destination check — GitHub Actions run #194
+
+- Run: https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49406456795
+- Result: no seller destination returned 404/410; all three Gumroad URLs returned HTTP 200.
+- All three Payhip URLs returned HTTP 403 to the automated GitHub runner and are therefore inconclusive, not confirmed broken and not confirmed working. They require manual browser verification before release.
+- The link checker now extracts the seller URLs from the current HTML, so the old CleanSubtitle seller destination disappeared from the latest six-URL check after its removal from the distribution copy kit.
 
 ## Known limitations / not tested
 
