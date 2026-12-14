@@ -127,3 +127,8 @@ This branch is a review candidate only. It has not been merged, deployed, or pub
 - Branch comparison against `main`: 26 commits ahead, 0 behind; merge base remains `c0f279c96d0a642d4945f0068abaa10303a908e5`. No main-branch changes are included in this comparison.
 - **Decision: NO-GO for merge/publication at this stage.** The static and automated browser checks pass, but Payhip accessibility remains inconclusive; physical Android-device acceptance, accessibility review, real checkout/post-purchase delivery, package integrity and current live Pages deployment have not been verified.
 - The branch remains isolated and has not been merged or deployed. The user’s standing authorization to publish when ready does not override these evidence gates.
+
+## README surface consistency correction
+
+
+- Additional repository-surface consistency correction: updated the branch `README.md` to state that only the three Freelance Command Center editions are currently classified as finished commercial offerings; removed the CleanSubtitle AI seller-link reference from the README's product-status and exploration sections. Other named projects are explicitly in development. This README edit does not change the deployed website and has not been merged to `main`.
