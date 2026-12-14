@@ -101,3 +101,29 @@ All other software products and concepts are in development and must not be pres
 ## Release boundary
 
 This branch is a review candidate only. It has not been merged, deployed, or published. Do not treat its changes as live until separately reviewed and explicitly approved.
+
+
+## Latest verification addendum — 2026-12-15
+
+### Browser buyer-journey and seller-page inspection — run #49408796332
+
+- Commit tested: `fe81990f28e813320f2d14e8c435c938870763e2` on `marketing/portfolio-status-clarity-batch-3`.
+- Result: PASS. The Playwright Chromium job completed all steps, including the seven-page buyer-journey checks at 360, 390, 430 and 1365 CSS-pixel widths and the live marketplace page inspection.
+- Artifact: `fcc-buyer-journey-browser-smoke`, artifact ID `16816158174`, SHA-256 `c573c4964a8ae2551652d65b58a8bfcff4694daf2b7f44a5a01ad5a20a4c5436`. The artifact contains screenshots, summary and marketplace inspection JSON. It is retained by GitHub until 2026-12-28.
+- Gumroad Excel URL loaded with HTTP 200. Page title/H1: “The Freelance Command Center”; visible purchase details show $9.99 and one XLSX file (36.3 KB). The page content describes spreadsheet-based client, project, income/payment, pricing and communication templates. The product identity is supported by the XLSX file type and feature description, although its title is generic.
+- Gumroad Android URL loaded with HTTP 200. Page title/H1 identifies “The Freelance Command Center — Android App”; visible purchase details show $19.99 and one APK file (12.6 MB). The page describes Android management of clients, projects, tasks, quotes, invoices, income, expenses, follow-ups, time tracking and pricing.
+- Gumroad Self-Hosted URL loaded with HTTP 200. Page title/H1 identifies “The Freelance Command Center — Self-Hosted Business Management System (v1.0.1)”; visible purchase details show $29 and one ZIP file (117.3 KB). The page describes the self-hosted product and package contents.
+- All three Payhip destinations returned HTTP 403 with a Cloudflare block page from the hosted automation runner. This is an environment-specific access block and is inconclusive: it does not prove the pages are broken or available to ordinary visitors.
+- These observations verify that the three Gumroad product pages were reachable and that their visible listing metadata matched the expected edition/file type at the time of the run. They do not verify checkout completion, payment processing, post-purchase delivery, refund handling, file integrity after download, or product installation/use.
+- The workflow emitted upstream Node.js 20 deprecation warnings for GitHub Actions v4 actions; the job itself succeeded. This is maintenance follow-up, not a buyer-journey test failure.
+
+### Latest static audit — run #49408796683
+
+- Result: PASS on the same branch commit `fe81990f28e813320f2d14e8c435c938870763e2`.
+- This confirms the static audit workflow completes successfully after the latest branch changes. The detailed page inventory remains as recorded in the prior audit result unless a new audit summary reports otherwise.
+
+### Current release decision
+
+- Branch comparison against `main`: 26 commits ahead, 0 behind; merge base remains `c0f279c96d0a642d4945f0068abaa10303a908e5`. No main-branch changes are included in this comparison.
+- **Decision: NO-GO for merge/publication at this stage.** The static and automated browser checks pass, but Payhip accessibility remains inconclusive; physical Android-device acceptance, accessibility review, real checkout/post-purchase delivery, package integrity and current live Pages deployment have not been verified.
+- The branch remains isolated and has not been merged or deployed. The user’s standing authorization to publish when ready does not override these evidence gates.
