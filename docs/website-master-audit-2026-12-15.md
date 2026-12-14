@@ -132,3 +132,11 @@ This branch is a review candidate only. It has not been merged, deployed, or pub
 
 
 - Additional repository-surface consistency correction: updated the branch `README.md` to state that only the three Freelance Command Center editions are currently classified as finished commercial offerings; removed the CleanSubtitle AI seller-link reference from the README's product-status and exploration sections. Other named projects are explicitly in development. This README edit does not change the deployed website and has not been merged to `main`.
+
+## Additional marketplace merchandising finding — 2026-12-15
+
+- The live Gumroad Android listing's visible page text included a cross-promotion section headed “Freelance Business Tools” with “CleanSubtitle AI - Automatic Subtitle Cleanup & Sync Engine” priced at $49.
+- This is outside the current approved commercial portfolio: only the three Freelance Command Center editions are currently represented as finished commercial products; CleanSubtitle AI remains in development. The listing footer/cross-promotion therefore creates a portfolio-status inconsistency and may send Android buyers toward a product that is not approved as a finished commercial offer.
+- Evidence: Playwright marketplace inspection in run #49408796332, Android Gumroad page response, captured in job log and artifact fcc-buyer-journey-browser-smoke (artifact ID 16816158174). This observation is limited to the Android Gumroad page's visible text; it does not establish whether the cross-promotion is seller-controlled, platform-generated, or present on other listings.
+- Required follow-up: inspect Gumroad product/profile merchandising settings and remove or suppress the CleanSubtitle AI cross-promotion if seller-controlled. If platform-generated and not removable, document the limitation and ensure all seller-controlled links and the main marketing site continue to identify only the three FCC editions as finished commercial products. Do not describe CleanSubtitle AI as ready for purchase until its release gates pass.
+- Release impact: **NO-GO remains in effect**. This is an additional commercial-clarity issue, separate from the still-inconclusive Payhip checks, physical Android acceptance, checkout/delivery verification and live Pages deployment review.
