@@ -1,0 +1,119 @@
+name: FCC Buyer Journey Browser Smoke
+
+on:
+  push:
+    branches: [marketing/portfolio-status-clarity-batch-3]
+    paths:
+      - 'site/**'
+      - '.github/workflows/fcc-mobile-smoke.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Start static site
+        run: |
+          python3 -m http.server 4173 --directory site > /tmp/fcc-site.log 2>&1 &
+          echo $! > /tmp/fcc-site.pid
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/fcc-site.log
+          exit 1
+      - name: Check buyer journey at mobile and desktop viewports
+        run: |
+          mkdir -p artifacts
+          node <<'JS'
+          const { chromium } = require('playwright');
+          const fs = require('fs');
+          const pages = [
+            'index.html',
+            'portfolio.html',
+            'freelance-command-center-compare.html',
+            'fcc-buyer-confidence.html',
+            'freelance-command-center-excel.html',
+            'freelance-command-center-android.html',
+            'freelance-command-center-self-hosted.html'
+          ];
+          const expectedSellerLinks = {
+            'freelance-command-center-excel.html': [
+              'https://payhip.com/b/NYrSn',
+              'https://saydelshikh.gumroad.com/l/freelancer-starter-kit'
+            ],
+            'freelance-command-center-android.html': [
+              'https://payhip.com/b/9qw0m',
+              'https://saydelshikh.gumroad.com/l/freelance-command-center-android'
+            ],
+            'freelance-command-center-self-hosted.html': [
+              'https://payhip.com/b/aOIVr',
+              'https://saydelshikh.gumroad.com/l/FreelanceCommandcenter'
+            ]
+          };
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const failures = [];
+            try {
+              for (const width of [360, 390, 430, 1365]) {
+                const mobile = width < 500;
+                const page = await browser.newPage({
+                  viewport: { width, height: mobile ? 844 : 900 },
+                  deviceScaleFactor: mobile ? 1 : 1
+                });
+                page.on('pageerror', error => failures.push(width + ' pageerror: ' + error.message));
+                for (const file of pages) {
+                  const response = await page.goto('http://127.0.0.1:4173/' + file, { waitUntil: 'networkidle' });
+                  if (!response || !response.ok()) failures.push(width + ' ' + file + ' HTTP ' + (response && response.status()));
+                  const h1 = await page.locator('h1').first().textContent().catch(() => '');
+                  if (!h1 || !h1.trim()) failures.push(width + ' ' + file + ' missing H1');
+                  const overflow = await page.evaluate(() => ({
+                    viewport: document.documentElement.clientWidth,
+                    page: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)
+                  }));
+                  if (overflow.page > overflow.viewport + 1) {
+                    failures.push(width + ' ' + file + ' horizontal overflow ' + JSON.stringify(overflow));
+                  }
+                  if (mobile && width === 390) {
+                    await page.screenshot({ path: 'artifacts/' + file.replace('.html', '') + '-390px.png', fullPage: true });
+                  }
+                  if (expectedSellerLinks[file]) {
+                    const hrefs = await page.locator('a[href]').evaluateAll(nodes => nodes.map(a => a.href));
+                    for (const url of expectedSellerLinks[file]) {
+                      if (!hrefs.includes(url)) failures.push(file + ' missing seller destination ' + url);
+                    }
+                  }
+                  console.log('PASS', width, file, 'H1:', h1.trim(), 'overflow:', overflow.page - overflow.viewport);
+                }
+                await page.close();
+              }
+            } finally {
+              await browser.close();
+            }
+            fs.writeFileSync('artifacts/browser-smoke-summary.txt',
+              failures.length ? failures.join('\n') : 'PASS: 7 buyer pages at 360, 390, 430 and 1365 CSS px; H1, page load, overflow and seller-link presence checks passed.\n');
+            if (failures.length) {
+              console.error(failures.join('\n'));
+              process.exit(1);
+            }
+          })().catch(error => { console.error(error); process.exit(1); });
+          JS
+      - name: Upload browser screenshots and summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fcc-buyer-journey-browser-smoke
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 14
