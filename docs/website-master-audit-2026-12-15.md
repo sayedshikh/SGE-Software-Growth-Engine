@@ -1,0 +1,84 @@
+# Website Master Audit — 2026-12-15
+
+## Scope and evidence boundary
+
+This is a source-level review of the 72 HTML pages in `site/` on branch `marketing/portfolio-status-clarity-batch-3`, based on repository files and metadata. It is not a browser, mobile, accessibility, checkout, analytics, or live seller-page acceptance test. No traffic, ranking, conversion, or revenue outcome is claimed.
+
+## Commercial portfolio rule
+
+The only finished commercial products currently offered in this portfolio are the three Freelance Command Center editions:
+
+1. Freelance Command Center — Excel
+2. Freelance Command Center — Android
+3. Freelance Command Center — Self-Hosted
+
+All other software products and concepts are in development and must not be presented as finished products for purchase. The web trial is a separate early-access experience, not a fourth commercial edition and not evidence of parity with the downloadable editions.
+
+## Confirmed inventory observations
+
+- The site contains 72 HTML pages.
+- Six pages explicitly use `noindex,nofollow`: the five `research-workbench/` pages and `global-distribution-radar.html`.
+- The sitemap contains 67 URL entries: the root URL plus the indexable page set. The duplicate `index.html` homepage URL was removed in the preceding website batch.
+- The homepage, portfolio, FCC edition pages, comparison page and buyer guide provide the core commercial path.
+- The portfolio already separated FCC marketplace listings from projects in development, but its metadata and product registry did not consistently express the current commercial rule.
+- The product registry incorrectly marked CleanSubtitle AI as `completed_listed_for_sale`, even though the current portfolio classification is in development.
+- The subtitle-cleanup problem page linked directly to a historical Gumroad listing and showed a prior price, which conflicted with the current classification.
+- The curated site-search catalog classified CleanSubtitle AI under Products and described it as a listing.
+- The homepage project cards did not label every non-FCC project explicitly as in development.
+
+## Changes made on this branch
+
+- Updated `docs/product-portfolio.json` with an explicit FCC-only commercial scope note.
+- Reclassified CleanSubtitle AI as `in_development_not_finished` and removed its sales URL and listed price from the product registry.
+- Updated `site/portfolio.html` metadata and headings to make FCC the only commercial product family and all other projects clearly developmental.
+- Removed the seller-purchase CTA and historical price from `site/problem-solving-subtitle-cleanup.html`; replaced them with project-status language and links to project details/development updates.
+- Updated homepage project labels and explanatory copy so SubAI Pro and CRM Enterprise are explicitly marked in development.
+- Updated `site/site-search.html` with a Projects in development category and reclassified CleanSubtitle AI accordingly.
+- Validated that the product registry parses as JSON and that CleanSubtitle AI has no sales URLs in that registry.
+
+## Prioritized opportunities
+
+### P0 — Commercial truth and buyer confidence
+- Keep one source of truth for commercial status and ensure every portfolio/search/CTA surface follows it.
+- Maintain separate pages and buyer journeys for Excel, Android and Self-Hosted; do not imply shared storage, sync, or feature parity.
+- Keep current price, package, license, refund and compatibility details on the seller page as the final authority; avoid hard-coded stale prices.
+- Keep the web trial clearly separate from the three commercial editions.
+
+### P1 — Conversion architecture
+- Make the primary visitor journey: problem-led guide or free tool → relevant FCC comparison → one edition detail page → seller checkout.
+- Add context-sensitive links from each calculator/guide to the most relevant FCC edition without forcing registration or hiding free results.
+- Ensure each FCC edition page answers: who it is for, what it includes, what it does not do, setup requirements, buyer responsibilities, screenshots, support/updates and purchase destination.
+- Keep one primary conversion action per page; secondary links should not compete with it.
+
+### P1 — Content architecture and search intent
+- Review overlap among freelance workflow management, freelancer tracking comparisons, Excel-vs-app, self-hosted-vs-hosted, the FCC comparison page and problem-led pages.
+- Assign one primary search intent to each page. Merge or differentiate pages only after reviewing their full content and search-performance data.
+- Use engineering stories as evidence-led supporting content, linking to the relevant FCC edition only where the story genuinely supports that journey.
+- Keep in-development project pages useful as progress/evidence profiles, not purchase landing pages.
+
+### P1 — Measurement before optimization claims
+- Verify Google Search Console and Bing Webmaster ownership and sitemap processing.
+- Configure privacy-appropriate analytics only after consent/privacy requirements are reviewed.
+- Track outbound marketplace clicks separately by edition and marketplace using consistent campaign parameters.
+- Record funnel events (tool use, comparison view, edition detail view, seller click) without treating seller clicks as completed sales.
+- Reconcile actual sales only from marketplace dashboards; do not infer revenue from site clicks.
+
+### P2 — Technical and mobile acceptance
+- Run the repository's `tools/site-audit.mjs site` against this branch and review missing local targets, fragments, metadata, sitemap coverage and orphan candidates.
+- Add the current marketing branches to the static-audit workflow only if the owner wants branch CI; current workflow branch filters do not include this branch.
+- Test the homepage, comparison table, three edition pages, buyer guide, calculators and navigation on a real mobile viewport.
+- Verify keyboard navigation, focus visibility, form labels, contrast, image alternatives and horizontal overflow.
+- Inspect the actual live Pages deployment and seller checkout pages separately; source code alone cannot establish deployed behavior.
+
+## Known limitations / not tested
+
+- No visual browser or physical Android acceptance was performed.
+- The static audit script was inspected but not executed in a checked-out repository environment during this review.
+- No complete local-link/fragment crawl or orphan-page report has yet been generated.
+- No live marketplace prices, package downloads, checkout, refunds or sales were verified.
+- No Search Console, analytics, traffic, ranking or conversion data was reviewed.
+- The public Pages URL was not used as evidence of successful rendering in this source-level review.
+
+## Release boundary
+
+This branch is a review candidate only. It has not been merged, deployed, or published. Do not treat its changes as live until separately reviewed and explicitly approved.
