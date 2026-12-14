@@ -27,7 +27,9 @@
 
 ## Product status
 
-Freelance Command Center editions have marketplace listings, but this repository does not independently verify the current downloadable packages, release integrity, installation, runtime behavior, license terms or checkout. A listing is not proof of commercial or technical release readiness. Confirm current price, availability and terms on the seller page. CleanSubtitle AI has a listing link but remains in development and is not presented as a finished commercial product. Software Growth Engine (SGE), SubAI Pro, RechnungPilot DE and CRM & Automation Center editions are also in development. Public claims are limited to documented scope and verified evidence; browser-level, live-source and commercial acceptance may remain outstanding for individual workflows.
+The only products currently classified as finished commercial offerings in this portfolio are the three separate Freelance Command Center editions: Excel, Android and Self-Hosted. Their marketplace listings are not, by themselves, proof of package integrity, installation, runtime behavior, license terms, checkout completion or post-purchase delivery. Confirm current price, availability, refund terms and compatibility on the relevant seller page before purchase.
+
+Software Growth Engine (SGE), CleanSubtitle AI, SubAI Pro, RechnungPilot DE and CRM & Automation Center editions are in development and are not represented here as finished commercial products. The web trial is a separate early-access experience, not a fourth Freelance Command Center edition and not evidence of feature parity with the downloadable editions. Public claims are limited to documented scope and verified evidence; browser-level, live-source and commercial acceptance may remain outstanding for individual workflows.
 
 ## Public website
 
@@ -42,7 +44,6 @@ The site includes the product overview, workflow boundaries, illustrative use ca
 - [Product details — Excel](https://sayedshikh.github.io/SGE-Software-Growth-Engine/freelance-command-center-excel.html)
 - [Product details — Android](https://sayedshikh.github.io/SGE-Software-Growth-Engine/freelance-command-center-android.html)
 - [Product details — Self-Hosted](https://sayedshikh.github.io/SGE-Software-Growth-Engine/freelance-command-center-self-hosted.html)
-- [Product details — CleanSubtitle AI](https://sayedshikh.github.io/SGE-Software-Growth-Engine/cleansubtitle-ai.html)
 
 - [Website](https://sayedshikh.github.io/SGE-Software-Growth-Engine/)
 - [Software portfolio — products for sale, free trial and projects in development](https://sayedshikh.github.io/SGE-Software-Growth-Engine/portfolio.html)
@@ -83,7 +84,7 @@ Documentation and marketing assets in this repository are released under [CC BY 
 - CRM & Automation Center — Enterprise — self-hosted business/CRM/operations platform; active development.
 - CRM & Automation Center — Essential — distinct early-stage simpler CRM for freelancers and small businesses.
 - Software Growth Engine (SGE) — guided research, opportunity and campaign workflow; active development.
-- CleanSubtitle AI — a commercial listing link exists; active development continues and current source, package and checkout readiness are not verified. It is not offered here as a finished product.
+- CleanSubtitle AI — active development; not currently offered here as a finished commercial product.
 
 ## Site Intelligence & Internal Link Graph
 - [Internal Link Graph Workspace](https://sayedshikh.github.io/SGE-Software-Growth-Engine/site-intelligence-link-graph.html) — analyze supplied internal-link data, orphan risk, reachability and unknown targets. Not a live crawler.\n\n## Public discovery & repository growth
