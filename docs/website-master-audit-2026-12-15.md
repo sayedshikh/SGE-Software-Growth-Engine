@@ -70,11 +70,20 @@ All other software products and concepts are in development and must not be pres
 - Verify keyboard navigation, focus visibility, form labels, contrast, image alternatives and horizontal overflow.
 - Inspect the actual live Pages deployment and seller checkout pages separately; source code alone cannot establish deployed behavior.
 
+## Static audit result — GitHub Actions run #192
+
+- Result: PASS (workflow completed successfully).
+- Run: https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49405983046
+- The job ran `node tools/site-audit.mjs site` against this branch.
+- Non-blocking warnings: the noindex research-workbench metadata findings listed above; GitHub also emitted an upstream Node.js 20 action-runtime deprecation warning for the workflow's checkout/setup-node actions.
+
 ## Known limitations / not tested
 
 - No visual browser or physical Android acceptance was performed.
-- The static audit script was inspected but not executed in a checked-out repository environment during this review.
-- No complete local-link/fragment crawl or orphan-page report has yet been generated.
+- GitHub Actions Static Site Audit was executed on this branch (run #192) and completed successfully.
+- Audit result: 72 HTML pages; 66 indexable; 6 noindex; 66 sitemap entries; 503 internal page edges; zero orphan candidates; 9 non-blocking metadata findings; zero blocking findings.
+- All 9 findings are confined to noindex research-workbench pages: five missing meta descriptions and four missing canonicals. These pages are excluded from public indexing; remediation is lower priority than the public commercial journey.
+- The audit reports no missing local targets or missing fragments; it also found no public sitemap coverage errors.
 - No live marketplace prices, package downloads, checkout, refunds or sales were verified.
 - No Search Console, analytics, traffic, ranking or conversion data was reviewed.
 - The public Pages URL was not used as evidence of successful rendering in this source-level review.
