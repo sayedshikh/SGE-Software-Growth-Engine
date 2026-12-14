@@ -109,6 +109,51 @@ jobs:
             }
           })().catch(error => { console.error(error); process.exit(1); });
           JS
+      - name: Inspect live marketplace destination pages
+        if: always()
+        run: |
+          node <<'JS'
+          const { chromium } = require('playwright');
+          const fs = require('fs');
+          const sellers = [
+            { edition: 'Excel', platform: 'Payhip', url: 'https://payhip.com/b/NYrSn' },
+            { edition: 'Excel', platform: 'Gumroad', url: 'https://saydelshikh.gumroad.com/l/freelancer-starter-kit' },
+            { edition: 'Android', platform: 'Payhip', url: 'https://payhip.com/b/9qw0m' },
+            { edition: 'Android', platform: 'Gumroad', url: 'https://saydelshikh.gumroad.com/l/freelance-command-center-android' },
+            { edition: 'Self-Hosted', platform: 'Payhip', url: 'https://payhip.com/b/aOIVr' },
+            { edition: 'Self-Hosted', platform: 'Gumroad', url: 'https://saydelshikh.gumroad.com/l/FreelanceCommandcenter' }
+          ];
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const results = [];
+            try {
+              const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+              for (const seller of sellers) {
+                const item = { ...seller, status: 'inconclusive' };
+                try {
+                  const response = await page.goto(seller.url, { waitUntil: 'domcontentloaded', timeout: 30000 });
+                  item.httpStatus = response ? response.status() : null;
+                  item.finalUrl = page.url();
+                  item.title = await page.title().catch(() => '');
+                  item.h1 = await page.locator('h1').first().innerText({ timeout: 5000 }).catch(() => '');
+                  item.visibleText = (await page.locator('body').innerText().catch(() => '')).replace(/\\s+/g, ' ').slice(0, 1800);
+                  if (response && response.status() >= 200 && response.status() < 400 && item.visibleText.length > 100) {
+                    item.status = 'page_loaded_for_manual_identity_review';
+                  } else if (response) {
+                    item.status = 'blocked_or_http_error_requires_manual_review';
+                  }
+                } catch (error) {
+                  item.error = String(error).slice(0, 500);
+                }
+                results.push(item);
+                console.log('SELLER_PAGE', JSON.stringify(item));
+              }
+              fs.writeFileSync('artifacts/marketplace-page-inspection.json', JSON.stringify(results, null, 2));
+            } finally {
+              await browser.close();
+            }
+          })().catch(error => { console.error(error); process.exit(1); });
+          JS
       - name: Upload browser screenshots and summary
         if: always()
         uses: actions/upload-artifact@v4
