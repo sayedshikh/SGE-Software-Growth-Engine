@@ -162,7 +162,7 @@ This branch is a review candidate only. It has not been merged, deployed, or pub
 - Latest branch commit at the time of this addendum: `6d64cadf8a56e97a2b1a027a277d6cabbfc76abe`.
 - Static Site Audit run #212: PASS — https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49621651740
 - Marketplace link check run #8: PASS as a checker run; three Gumroad destinations returned HTTP 200, three Payhip destinations returned HTTP 403 and were marked inconclusive; zero confirmed 404/410 destinations — https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49621651552
-- Browser smoke run #7 for the latest commit is still running at the time of this note — https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49621651752
+- Browser smoke run #7 completed PASS — https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49621651752. All 28 page/viewport checks passed (7 buyer pages × 4 widths), with zero horizontal overflow, page-load failures, missing H1s or missing expected seller links. The live seller-page inspection also completed: all three Gumroad pages returned HTTP 200; all three Payhip pages returned HTTP 403/Cloudflare and remain inconclusive.
 - Browser smoke on the immediately preceding content revision passed all 28 page/viewport checks — https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49621524613. The later three price-attribution edits are copy-only changes.
 
 ### Integration and publication
@@ -171,3 +171,9 @@ This branch is a review candidate only. It has not been merged, deployed, or pub
 - The repository's GitHub Pages workflow deploys only on pushes to `main`. Opening the PR does not publish the site.
 - No merge or deployment has occurred as of this addendum.
 - External seller-page issues remain outside this repository: CleanSubtitle AI cross-promotion on Gumroad Android requires account-side review; Payhip verification, physical Android acceptance, checkout/file delivery and package integrity are still outstanding.
+
+
+### Browser smoke run #7 evidence details
+- Run #7 passed the same seven buyer pages at 360, 390, 430 and 1365 CSS-pixel widths. No horizontal overflow, page-load failures, missing H1s or missing seller-link destinations were reported.
+- Gumroad seller inspection reconfirmed the visible offers: Excel $9.99 / XLSX 36.3 KB; Android $19.99 / APK 12.6 MB; Self-Hosted $29 / ZIP 117.3 KB. These are page observations, not package integrity or checkout-delivery tests.
+- The Android Gumroad page still visibly includes a lower “Freelance Business Tools” block advertising CleanSubtitle AI at $49. This remains an account-side merchandising issue, not a link or rendering failure in this website branch.
