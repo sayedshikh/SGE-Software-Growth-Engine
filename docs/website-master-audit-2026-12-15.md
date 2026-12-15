@@ -160,9 +160,9 @@ This branch is a review candidate only. It has not been merged, deployed, or pub
 
 ### Latest branch checks
 - Latest branch commit at the time of this addendum: `6d64cadf8a56e97a2b1a027a277d6cabbfc76abe`.
-- Static Site Audit run #210: PASS — https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49621651740
-- Marketplace link check run #6: PASS as a checker run; three Gumroad destinations returned HTTP 200, three Payhip destinations returned HTTP 403 and were marked inconclusive; zero confirmed 404/410 destinations — https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49621651552
-- Browser smoke run #? for the latest commit is still running at the time of this note — https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49621651752
+- Static Site Audit run #212: PASS — https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49621651740
+- Marketplace link check run #8: PASS as a checker run; three Gumroad destinations returned HTTP 200, three Payhip destinations returned HTTP 403 and were marked inconclusive; zero confirmed 404/410 destinations — https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49621651552
+- Browser smoke run #7 for the latest commit is still running at the time of this note — https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49621651752
 - Browser smoke on the immediately preceding content revision passed all 28 page/viewport checks — https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49621524613. The later three price-attribution edits are copy-only changes.
 
 ### Integration and publication
