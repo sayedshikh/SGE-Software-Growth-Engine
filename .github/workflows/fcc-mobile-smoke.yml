@@ -2,7 +2,7 @@ name: FCC Buyer Journey Browser Smoke
 
 on:
   push:
-    branches: [marketing/portfolio-status-clarity-batch-3]
+    branches: ['marketing/**']
     paths:
       - 'site/**'
       - '.github/workflows/fcc-mobile-smoke.yml'
@@ -46,7 +46,14 @@ jobs:
             'fcc-buyer-confidence.html',
             'freelance-command-center-excel.html',
             'freelance-command-center-android.html',
-            'freelance-command-center-self-hosted.html'
+            'freelance-command-center-self-hosted.html',
+            'free-tools.html',
+            'free-freelance-hourly-rate-calculator.html',
+            'free-project-profitability-calculator.html',
+            'problem-solving-freelancer-mobile.html',
+            'problem-solving-freelancer-spreadsheets.html',
+            'problem-solving-self-hosted-freelance.html',
+            'freelancer-tracking-tools-comparison.html'
           ];
           const expectedSellerLinks = {
             'freelance-command-center-excel.html': [
