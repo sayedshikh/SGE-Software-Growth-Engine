@@ -1,13 +1,90 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-11-23",
+  "updated": "2026-12-15",
+  "commercial_scope_note": "The only commercial products currently offered in this portfolio are the three Freelance Command Center editions: Excel, Android and Self-Hosted. All other software products and concepts are in development and are not offered as finished commercial products.",
   "currency_note": "Prices are displayed as provided in screenshots or prior owner-supplied information and are not live-verified.",
   "products": [
-    {"id":"freelance-command-center-excel","name":"The Freelance Command Center — Excel Edition","status":"completed_listed_for_sale","listed_price":"USD 9.99","category":"spreadsheet_toolkit","sales_urls":["https://saydelshikh.gumroad.com/l/freelancer-starter-kit","https://payhip.com/b/NYrSn"]},
-    {"id":"freelance-command-center-android","name":"The Freelance Command Center — Android App","status":"completed_listed_for_sale","listed_price":"USD 19.99","category":"android_app","sales_urls":["https://saydelshikh.gumroad.com/l/freelance-command-center-android","https://payhip.com/b/9qw0m"]},
-    {"id":"freelance-command-center-self-hosted","name":"The Freelance Command Center — Self-Hosted v1.0.1","status":"completed_listed_for_sale","listed_price":"USD 29","category":"self_hosted_software","sales_urls":["https://saydelshikh.gumroad.com/l/FreelanceCommandcenter","https://payhip.com/b/aOIVr"]},
-    {"id":"cleansubtitle-ai","name":"CleanSubtitle AI","status":"completed_listed_for_sale","listed_price":"USD 49 (shown in supplied screenshot; not live-verified)","category":"subtitle_software","sales_urls":["https://saydelshikh.gumroad.com/l/cleansubtitle-ai"]},
-    {"id":"freelance-command-center-web-trial","name":"The Freelance Command Center — Web Early Access","status":"free_trial_available","category":"web_app","trial_url":"https://the-freelance.hatchable.site"},
-    {"id":"software-growth-engine","name":"Software Growth Engine","status":"in_development_not_finished","category":"growth_workflow_software","project_url":"https://github.com/sayedshikh/SGE-Software-Growth-Engine"}
+    {
+      "id": "freelance-command-center-excel",
+      "name": "The Freelance Command Center — Excel Edition",
+      "status": "completed_listed_for_sale",
+      "listed_price": "USD 9.99",
+      "category": "spreadsheet_toolkit",
+      "sales_urls": [
+        "https://saydelshikh.gumroad.com/l/freelancer-starter-kit",
+        "https://payhip.com/b/NYrSn"
+      ]
+    },
+    {
+      "id": "freelance-command-center-android",
+      "name": "The Freelance Command Center — Android App",
+      "status": "completed_listed_for_sale",
+      "listed_price": "USD 19.99",
+      "category": "android_app",
+      "sales_urls": [
+        "https://saydelshikh.gumroad.com/l/freelance-command-center-android",
+        "https://payhip.com/b/9qw0m"
+      ]
+    },
+    {
+      "id": "freelance-command-center-self-hosted",
+      "name": "The Freelance Command Center — Self-Hosted v1.0.1",
+      "status": "completed_listed_for_sale",
+      "listed_price": "USD 29",
+      "category": "self_hosted_software",
+      "sales_urls": [
+        "https://saydelshikh.gumroad.com/l/FreelanceCommandcenter",
+        "https://payhip.com/b/aOIVr"
+      ]
+    },
+    {
+      "id": "cleansubtitle-ai",
+      "name": "CleanSubtitle AI",
+      "status": "in_development_not_finished",
+      "category": "subtitle_software",
+      "commercial_note": "A historical marketplace listing may exist, but the project is not currently classified as a finished commercial product. Do not promote a purchase or infer release readiness from the listing."
+    },
+    {
+      "id": "freelance-command-center-web-trial",
+      "name": "The Freelance Command Center — Web Early Access",
+      "status": "free_trial_available",
+      "category": "web_app",
+      "trial_url": "https://the-freelance.hatchable.site"
+    },
+    {
+      "id": "software-growth-engine",
+      "name": "Software Growth Engine",
+      "status": "in_development_not_finished",
+      "category": "growth_workflow_software",
+      "project_url": "https://github.com/sayedshikh/SGE-Software-Growth-Engine"
+    },
+    {
+      "id": "rechnungpilot-de",
+      "name": "RechnungPilot DE",
+      "status": "in_development_not_finished",
+      "category": "german_accounts_payable_software",
+      "project_profile_url": "https://sayedshikh.github.io/SGE-Software-Growth-Engine/rechnungpilot-de.html"
+    },
+    {
+      "id": "subai-pro",
+      "name": "SubAI Pro",
+      "status": "in_development_not_finished",
+      "category": "desktop_subtitle_software",
+      "project_profile_url": "https://sayedshikh.github.io/SGE-Software-Growth-Engine/subai-pro.html"
+    },
+    {
+      "id": "crm-automation-enterprise",
+      "name": "CRM & Automation Center — Enterprise",
+      "status": "in_development_not_finished",
+      "category": "enterprise_crm_software",
+      "project_profile_url": "https://sayedshikh.github.io/SGE-Software-Growth-Engine/crm-automation-enterprise.html"
+    },
+    {
+      "id": "crm-automation-essential",
+      "name": "CRM & Automation Center — Essential",
+      "status": "in_development_not_finished",
+      "category": "small_business_crm_software",
+      "project_profile_url": "https://sayedshikh.github.io/SGE-Software-Growth-Engine/crm-automation-essential.html"
+    }
   ]
 }
