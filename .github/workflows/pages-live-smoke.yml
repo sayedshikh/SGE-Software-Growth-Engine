@@ -55,13 +55,13 @@ jobs:
             const url = base + page.path;
             try {
               const html = await fetchWithRetry(url);
-              const title = (html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i) || [])[1] || '';
-              const h1 = (html.match(/<h1[^>]*>([\\s\\S]*?)<\\/h1>/i) || [])[1] || '';
-              const normalize = value => value.replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/\\s+/g, ' ').trim();
+              const title = (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '';
+              const h1 = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '';
+              const normalize = value => value.replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
               if (!normalize(title).includes(page.title)) throw new Error('Expected title not found: ' + page.title);
               if (!normalize(h1).includes(page.h1)) throw new Error('Expected H1 not found: ' + page.h1);
               if (page.path.includes('freelance-command-center-') && !page.path.includes('compare') &&
-                  !/href=["'][^"']*(?:gumroad\\.com|payhip\\.com)[^"']*utm_source=sge_site/i.test(html)) {
+                  !/href=["'][^"']*(?:gumroad\.com|payhip\.com)[^"']*utm_source=sge_site/i.test(html)) {
                 throw new Error('No tagged Gumroad/Payhip seller link found');
               }
               console.log('PASS ' + page.path + ' | title + H1' + (page.path.includes('freelance-command-center-') && !page.path.includes('compare') ? ' + tagged seller link' : ''));
@@ -72,7 +72,7 @@ jobs:
           }
           console.log('Checked ' + pages.length + ' public pages.');
           if (failures.length) {
-            console.error(failures.join('\\n'));
+            console.error(failures.join('\n'));
             process.exit(1);
           }
           NODE
