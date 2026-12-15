@@ -148,3 +148,26 @@ This branch is a review candidate only. It has not been merged, deployed, or pub
 - The observed CleanSubtitle AI item was visible in the Android Gumroad product page's lower content. The live HTML/text capture does not prove whether that exact block is the product-page related-products section, profile/catalogue cross-promotion, or another seller/platform widget. Therefore do not assume changing only the checkout radio button will remove it.
 - Account-side action required: in the Gumroad creator dashboard, inspect the Android product's page editor for a `Related products` / `Recommend related products` section and remove CleanSubtitle AI from the recommendations or disable that section for the Android product. Then inspect Checkout → Checkout form and set recommendations to a controlled FCC-only option or disable recommendations if available; save changes. Inspect the Excel and Self-Hosted product pages too, because their lower-page recommendation blocks were not fully reviewed in the captured excerpts.
 - No Gumroad account settings were changed by this audit. Verification after seller-side change is still required by reloading all three public product pages and checking their visible related-product sections.
+
+
+## Execution addendum — 2026-12-15 evening
+
+### Buyer-facing price attribution correction
+- Updated the three FCC edition detail pages and the edition comparison page to label the observed amounts as **Gumroad prices observed on 14 Dec 2026**: Excel $9.99, Android $19.99 and Self-Hosted $29.
+- The copy explicitly says this is a dated observation, not a promise of today's price; Payhip pricing and later changes remain unverified.
+- The Excel comparison row now attributes the 30 communication templates to the Gumroad listing rather than presenting it as independently verified package contents.
+- This corrects the earlier ambiguity where the site described the values only as historical references, despite a dated seller-page inspection being available.
+
+### Latest branch checks
+- Latest branch commit at the time of this addendum: `6d64cadf8a56e97a2b1a027a277d6cabbfc76abe`.
+- Static Site Audit run #210: PASS — https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49621651740
+- Marketplace link check run #6: PASS as a checker run; three Gumroad destinations returned HTTP 200, three Payhip destinations returned HTTP 403 and were marked inconclusive; zero confirmed 404/410 destinations — https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49621651552
+- Browser smoke run #? for the latest commit is still running at the time of this note — https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49621651752
+- Browser smoke on the immediately preceding content revision passed all 28 page/viewport checks — https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49621524613. The later three price-attribution edits are copy-only changes.
+
+### Integration and publication
+- Pull request #16 is open from `marketing/portfolio-status-clarity-batch-3` to `main`: https://github.com/sayedshikh/SGE-Software-Growth-Engine/pull/16
+- The PR contains 35 commits across 17 files at creation; later audit updates may add commits.
+- The repository's GitHub Pages workflow deploys only on pushes to `main`. Opening the PR does not publish the site.
+- No merge or deployment has occurred as of this addendum.
+- External seller-page issues remain outside this repository: CleanSubtitle AI cross-promotion on Gumroad Android requires account-side review; Payhip verification, physical Android acceptance, checkout/file delivery and package integrity are still outstanding.
