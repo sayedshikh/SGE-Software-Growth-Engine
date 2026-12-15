@@ -177,3 +177,13 @@ This branch is a review candidate only. It has not been merged, deployed, or pub
 - Run #7 passed the same seven buyer pages at 360, 390, 430 and 1365 CSS-pixel widths. No horizontal overflow, page-load failures, missing H1s or missing seller-link destinations were reported.
 - Gumroad seller inspection reconfirmed the visible offers: Excel $9.99 / XLSX 36.3 KB; Android $19.99 / APK 12.6 MB; Self-Hosted $29 / ZIP 117.3 KB. These are page observations, not package integrity or checkout-delivery tests.
 - The Android Gumroad page still visibly includes a lower “Freelance Business Tools” block advertising CleanSubtitle AI at $49. This remains an account-side merchandising issue, not a link or rendering failure in this website branch.
+
+
+## Publication confirmation — 2026-12-15
+- Pull request #16 was merged into main at 2026-12-15T19:01:09Z: https://github.com/sayedshikh/SGE-Software-Growth-Engine/pull/16
+- Merge commit: `c5e43b378372a499b976a3898baa5d5f740893bd`.
+- GitHub Pages deployment workflow run #144 completed successfully: https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49621999585
+- GitHub Actions reported `Reported success!` for the Pages deployment and evaluated the environment URL as https://sayedshikh.github.io/SGE-Software-Growth-Engine/.
+- Pages artifact ID: `16916584753` (160,187 bytes).
+- This confirms successful publication by the GitHub Pages deployment system. A direct page fetch from the available inspection clients was not possible in this session, so this note does not claim a separate visual post-deployment browser acceptance test.
+- The external Gumroad CleanSubtitle AI cross-promotion and Payhip Cloudflare 403 remain account/marketplace verification items; they do not block the website repository deployment but remain relevant to buyer-facing marketplace consistency.
