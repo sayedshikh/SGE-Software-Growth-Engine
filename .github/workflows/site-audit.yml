@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, sc124-portfolio-integration, sc156-fcc-visual-evidence, marketing/portfolio-status-clarity-batch-3]
+    branches: [main, sc124-portfolio-integration, sc156-fcc-visual-evidence, 'marketing/**']
   workflow_dispatch:
 
 permissions:
