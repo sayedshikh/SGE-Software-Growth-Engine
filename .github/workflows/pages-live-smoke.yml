@@ -1,0 +1,78 @@
+name: Public Pages Live Smoke
+on:
+  workflow_run:
+    workflows: ["Deploy GitHub Pages"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pages-live-smoke
+  cancel-in-progress: true
+jobs:
+  live-smoke:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check published buyer journey pages
+        env:
+          SITE_BASE: https://sayedshikh.github.io/SGE-Software-Growth-Engine
+        run: |
+          node <<'NODE'
+          const base = process.env.SITE_BASE;
+          const pages = [
+            { path: '/', title: 'Software Portfolio', h1: 'Run your freelance work with more clarity.' },
+            { path: '/free-tools.html', title: 'Free Tools & Guides for Freelancers', h1: 'Practical tools for clearer freelance decisions.' },
+            { path: '/freelance-command-center-compare.html', title: 'Freelance Command Center Editions Compared', h1: 'Choose the edition that fits the way you work.' },
+            { path: '/freelance-command-center-excel.html', title: 'Freelance Command Center Excel', h1: 'A spreadsheet-based system for organizing freelance work.' },
+            { path: '/freelance-command-center-android.html', title: 'Freelance Command Center for Android', h1: 'Organize freelance work from your Android device.' },
+            { path: '/freelance-command-center-self-hosted.html', title: 'Freelance Command Center Self-Hosted', h1: 'Run your freelance workspace in an environment you manage.' }
+          ];
+
+          const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+          async function fetchWithRetry(url) {
+            let lastError;
+            for (let attempt = 1; attempt <= 5; attempt++) {
+              try {
+                const response = await fetch(url, { redirect: 'follow', headers: { 'user-agent': 'SGE-Pages-Live-Smoke/1.0' } });
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                const html = await response.text();
+                if (!html || html.length < 500) throw new Error('Response body unexpectedly small');
+                return html;
+              } catch (error) {
+                lastError = error;
+                if (attempt < 5) await sleep(attempt * 3000);
+              }
+            }
+            throw lastError;
+          }
+
+          const failures = [];
+          for (const page of pages) {
+            const url = base + page.path;
+            try {
+              const html = await fetchWithRetry(url);
+              const title = (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '';
+              const h1 = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '';
+              const normalize = value => value.replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+              if (!normalize(title).includes(page.title)) throw new Error('Expected title not found: ' + page.title);
+              if (!normalize(h1).includes(page.h1)) throw new Error('Expected H1 not found: ' + page.h1);
+              if (page.path.includes('freelance-command-center-') && !page.path.includes('compare') &&
+                  !/href=["'][^"']*(?:gumroad\.com|payhip\.com)[^"']*utm_source=sge_site/i.test(html)) {
+                throw new Error('No tagged Gumroad/Payhip seller link found');
+              }
+              console.log('PASS ' + page.path + ' | title + H1' + (page.path.includes('freelance-command-center-') && !page.path.includes('compare') ? ' + tagged seller link' : ''));
+            } catch (error) {
+              failures.push(page.path + ': ' + error.message);
+              console.error('FAIL ' + page.path + ' | ' + error.message);
+            }
+          }
+          console.log('Checked ' + pages.length + ' public pages.');
+          if (failures.length) {
+            console.error(failures.join('\n'));
+            process.exit(1);
+          }
+          NODE
