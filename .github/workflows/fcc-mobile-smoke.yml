@@ -2,7 +2,7 @@ name: FCC Buyer Journey Browser Smoke
 
 on:
   push:
-    branches: [marketing/portfolio-status-clarity-batch-3]
+    branches: ['marketing/**']
     paths:
       - 'site/**'
       - '.github/workflows/fcc-mobile-smoke.yml'
@@ -46,7 +46,14 @@ jobs:
             'fcc-buyer-confidence.html',
             'freelance-command-center-excel.html',
             'freelance-command-center-android.html',
-            'freelance-command-center-self-hosted.html'
+            'freelance-command-center-self-hosted.html',
+            'free-tools.html',
+            'free-freelance-hourly-rate-calculator.html',
+            'free-project-profitability-calculator.html',
+            'problem-solving-freelancer-mobile.html',
+            'problem-solving-freelancer-spreadsheets.html',
+            'problem-solving-self-hosted-freelance.html',
+            'freelancer-tracking-tools-comparison.html'
           ];
           const expectedSellerLinks = {
             'freelance-command-center-excel.html': [
@@ -91,7 +98,15 @@ jobs:
                   if (expectedSellerLinks[file]) {
                     const hrefs = await page.locator('a[href]').evaluateAll(nodes => nodes.map(a => a.href));
                     for (const url of expectedSellerLinks[file]) {
-                      if (!hrefs.includes(url)) failures.push(file + ' missing seller destination ' + url);
+                      const expected = new URL(url);
+                      const found = hrefs.find(href => { const actual = new URL(href); return actual.origin + actual.pathname === expected.origin + expected.pathname; });
+                      if (!found) failures.push(file + ' missing seller destination ' + url);
+                      else {
+                        const actual = new URL(found);
+                        if (actual.searchParams.get('utm_campaign') !== 'fcc_conversion_funnel' || actual.searchParams.get('utm_source') !== 'sge_site') {
+                          failures.push(file + ' seller link missing expected FCC UTM tags: ' + found);
+                        }
+                      }
                     }
                   }
                   console.log('PASS', width, file, 'H1:', h1.trim(), 'overflow:', overflow.page - overflow.viewport);
@@ -102,7 +117,7 @@ jobs:
               await browser.close();
             }
             fs.writeFileSync('artifacts/browser-smoke-summary.txt',
-              failures.length ? failures.join('\n') : 'PASS: 7 buyer pages at 360, 390, 430 and 1365 CSS px; H1, page load, overflow and seller-link presence checks passed.\n');
+              failures.length ? failures.join('\n') : 'PASS: 14 buyer-funnel pages at 360, 390, 430 and 1365 CSS px; H1, page load, overflow, seller destinations and FCC UTM tags checked.\n');
             if (failures.length) {
               console.error(failures.join('\n'));
               process.exit(1);

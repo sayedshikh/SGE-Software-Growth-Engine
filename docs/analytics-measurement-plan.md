@@ -46,3 +46,19 @@ Never put personal data in UTM parameters.
 
 ## Implementation status
 Proposal and event taxonomy only. No analytics account, measurement ID, Search Console verification, tracking script, consent mechanism or data collection has been set up in this branch yet.
+
+
+## Funnel attribution implementation update — 2026-12-15
+
+### Implemented on the website branch
+- Added consistent outbound seller-link campaign tags to the FCC portfolio cards, edition comparison, product detail pages, problem-solving guides and selected free-tool paths.
+- Current tag convention: `utm_source=sge_site`, `utm_medium=referral`, `utm_campaign=fcc_conversion_funnel`, with `utm_content` identifying the referring page, edition and marketplace where appropriate.
+- Improved internal next steps so the mobile, spreadsheet and self-hosted problem guides route visitors through the matching edition details and/or comparison before seller checkout.
+- Added a buyer-choice prompt to the project profitability estimator and clarified the free-tools hub's next step.
+- Corrected older price wording on relevant pages to label amounts as dated Gumroad observations from 14 Dec 2026; Payhip prices and later changes remain unverified.
+
+### Measurement boundary — unchanged
+- UTM tags provide campaign context only if the receiving marketplace preserves and reports them. They do not count site sessions or outbound clicks by themselves.
+- No GA4 Measurement ID, analytics account, consent configuration, Search Console verification or live event collection is available in this repository context. No traffic, click or conversion metrics are claimed.
+- Next technical measurement gate: obtain an owner-controlled GA4 Measurement ID (or an approved privacy-focused analytics endpoint), review the privacy notice and consent requirements, implement only the agreed event taxonomy, then verify events in DebugView/Realtime before reporting numbers.
+- Never send calculator inputs, customer data, email contents or personal identifiers to analytics. Track only aggregate events and non-sensitive page/product/seller labels.
