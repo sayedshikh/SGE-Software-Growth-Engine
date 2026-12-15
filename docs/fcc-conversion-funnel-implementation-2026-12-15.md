@@ -38,3 +38,14 @@ Improve the route from problem-solving content and free freelance tools to the c
 - Automated static audit and Playwright browser smoke are triggered by the branch updates; results must be recorded after completion.
 - Existing live marketplace inspection from 15 Dec 2026 found Gumroad product pages reachable (HTTP 200) and Payhip blocked to the hosted runner (HTTP 403/Cloudflare, inconclusive). This does not establish current checkout success or delivery.
 - No seller-account settings, product packages, payment settings or external marketplace content were changed.
+
+## Completed verification — 2026-12-15
+
+- Static Site Audit run #227 passed on commit `1b8f408d4a560bc50d1781461e676ed72da82a2b`: https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49623077603
+- FCC Buyer Journey Browser Smoke run #12 passed on the same commit: https://github.com/sayedshikh/SGE-Software-Growth-Engine/actions/runs/49623077478
+- Browser coverage: 14 funnel pages × 4 viewport widths (360, 390, 430 and 1365 CSS px) = 56 page/viewport checks. All passed page load, H1 presence and horizontal-overflow checks. Seller-link destinations and required UTM source/campaign parameters were also checked on the three edition detail pages.
+- Screenshot and inspection artifact: `fcc-buyer-journey-browser-smoke`, artifact ID `16919171404` (5,337,221 bytes; retained by GitHub).
+- Live seller inspection reconfirmed Gumroad HTTP 200 and visible product/file metadata: Excel $9.99 / XLSX 36.3 KB; Android $19.99 / APK 12.6 MB; Self-Hosted $29 / ZIP 117.3 KB. These are page observations only, not checkout or delivery verification.
+- All three Payhip pages returned HTTP 403 with a Cloudflare block page to the hosted runner; this remains inconclusive and requires normal-browser verification.
+- Android Gumroad's visible text still includes a “Freelance Business Tools” related-products block showing CleanSubtitle AI at $49. This seller-side merchandising issue remains open and should be corrected in the Gumroad account. No account setting was changed by this work.
+- PR #17 is open for integration: https://github.com/sayedshikh/SGE-Software-Growth-Engine/pull/17. At verification time GitHub reported the PR as mergeable and clean.
