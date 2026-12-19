@@ -1,0 +1,12 @@
+# FCC Buyer Conversion Improvements — Isolated Branch
+
+- Base: main at 240bfcc9a3e53eb2c2b89e8b2592e0caecda3430
+- Branch: fcc-buyer-conversion-improvements
+- Scope: website copy/navigation only; no marketplace edits, product package edits, pricing changes, deployments, or merge.
+- Home hero: free web preview is primary; edition comparison is secondary.
+- Added dedicated FCC buyer FAQ with explicit unknowns around updates, data export, backup/restore, support, refunds and storage.
+- Clarified Excel is a spreadsheet workbook, not a standalone mobile/web app.
+- Updated comparison page price snapshot date to 18 Dec 2026 using seller-provided figures ($9.99 / $19.99 / $29); checkout remains authoritative.
+- Preserved edition separation and trial-versus-download distinction.
+- Not yet verified: rendered mobile/desktop appearance, live seller checkout prices, product package behavior, or CI/deployment.
+- Release status: review candidate only; not merged or published.
