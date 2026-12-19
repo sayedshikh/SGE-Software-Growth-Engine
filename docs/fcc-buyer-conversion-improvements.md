@@ -10,3 +10,4 @@
 - Preserved edition separation and trial-versus-download distinction.
 - Not yet verified: rendered mobile/desktop appearance, live seller checkout prices, product package behavior, or CI/deployment.
 - Release status: review candidate only; not merged or published.
+- Follow-up audit: replaced the remaining visible “Compare FCC editions” navigation label on `site/portfolio.html` with “Compare Freelance Command Center editions”; verified the updated file on this branch. No marketplace, product-package, pricing, deployment or merge changes.
